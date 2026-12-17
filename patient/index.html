@@ -573,57 +573,46 @@
         </div>
     </section>
 
-    <!-- 8. PANDUAN PASIEN (BAGIAN PENTING — TANPA LOGIN & LANGSUNG UNDUH PDF) -->
+    <!-- 8. PANDUAN PASIEN — AKSES LANGSUNG KE PDF -->
     <section id="panduan" class="py-16 lg:py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-softMint rounded-3xl p-7 sm:p-10 lg:p-12 flex flex-col md:flex-row items-center gap-8 lg:gap-12 max-w-5xl mx-auto border border-tealBrand/15 shadow-soft">
-                
-                <!-- 3D eBook Cover Mockup -->
-                <div class="shrink-0">
-                    <div class="w-40 h-56 rounded-r-2xl rounded-l-sm bg-gradient-to-br from-forest via-deepTeal to-tealBrand text-white p-5 shadow-floating flex flex-col justify-between relative overflow-hidden border-l-[6px] border-forest/80 transform -rotate-2 hover:rotate-0 transition-transform duration-300">
-                        <div class="absolute -right-8 -bottom-8 w-28 h-28 rounded-full bg-white/10"></div>
-                        <div>
-                            <span class="inline-block text-[9px] font-bold tracking-widest uppercase bg-white/15 px-2 py-0.5 rounded text-softMint">Patient Guide</span>
-                            <h4 class="text-base font-extrabold leading-tight mt-3 font-display">DENTIFY Patient Guide</h4>
-                        </div>
-                        <div class="relative z-10">
-                            <p class="text-[10px] text-softMint font-medium">Panduan Praktis Pasien</p>
-                            <p class="text-[9px] text-white/70">Your Dental Care, Connected.</p>
-                        </div>
-                    </div>
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white border border-tealBrand/15 flex items-center justify-center shrink-0 shadow-sm">
+                    <svg class="w-12 h-12 text-tealBrand" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5V4.5A2.5 2.5 0 016.5 2H20v20H6.5A2.5 2.5 0 014 19.5z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8M8 11h8"/>
+                    </svg>
                 </div>
 
-                <!-- Content & 2 Buttons (No Form / No Login) -->
-                <div class="text-center md:text-left">
-                    <h2 class="text-2xl sm:text-3xl font-bold text-forest tracking-tight mb-3">
+                <div class="text-center md:text-left flex-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-tealBrand">Panduan Pasien Gratis</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-forest tracking-tight mt-2 mb-3">
                         Kenali Perjalanan Perawatan Gigimu Bersama DENTIFY.
                     </h2>
                     <p class="text-sm sm:text-base text-darkText/80 leading-relaxed max-w-xl mb-6">
                         Pelajari panduan praktis untuk menemukan fasilitas kesehatan gigi, mengenali layanan, dan memahami proses reservasi melalui DENTIFY.
                     </p>
+
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3">
-                        <!-- Button 1: Baca Panduan -->
-                        <button class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white hover:bg-offWhite text-forest border border-forest/25 text-sm font-semibold rounded-xl shadow-sm transition-all">
-                            <svg class="w-4 h-4 text-tealBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <a href="./DENTIFY-Patient-Guide.pdf" target="_blank" rel="noopener"
+                           class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white hover:bg-offWhite text-forest border border-forest/25 text-sm font-semibold rounded-xl shadow-sm transition-all">
+                            <svg class="w-4 h-4 text-tealBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                             </svg>
-                            <a href="DENTIFY-Patient-Guide.pdf" target="_blank">
-                              Baca Panduan
-                            </a>
-                        </button>
+                            Baca Panduan
+                        </a>
 
-                        <!-- Button 2: Unduh Gratis (Direct PDF Download) -->
-                        <button class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-forest hover:bg-deepTeal text-white text-sm font-semibold rounded-xl shadow-sm transition-all">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        <a href="./DENTIFY-Patient-Guide.pdf" target="_blank" rel="noopener"
+                           class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-forest hover:bg-deepTeal text-white text-sm font-semibold rounded-xl shadow-sm transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7l7 7 7-7"/>
                             </svg>
-                            <a href="DENTIFY-Patient-Guide.pdf" target="_blank">
-                            Unduh Gratis
-                            </a>
-                        </button>
+                            Lihat E-book Gratis
+                        </a>
                     </div>
+
                     <p class="text-xs font-medium text-deepTeal/80 mt-4">
-                        Akses langsung &amp; gratis • Tanpa perlu mendaftar atau login.
+                        PDF terbuka langsung di tab baru • Pengunduhan opsional melalui PDF Viewer.
                     </p>
                 </div>
             </div>
@@ -794,46 +783,6 @@
                         Buat Reservasi (Simulasi)
                     </button>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL: BACA PANDUAN PASIEN -->
-    <div id="guide-modal" class="modal-backdrop fixed inset-0 z-50 bg-forest/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="modal-panel bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-hidden shadow-floating border border-lightGrey flex flex-col">
-            <div class="bg-forest text-white px-6 py-4 flex items-center justify-between">
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-softMint">DENTIFY Patient Guide</span>
-                    <h3 class="text-lg font-bold">Panduan Pasien DENTIFY</h3>
-                </div>
-                <button onclick="closeModal('guide-modal')" class="p-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white">✕</button>
-            </div>
-            <div class="p-6 overflow-y-auto space-y-5 text-sm text-darkText/85 leading-relaxed">
-                <div class="p-4 rounded-2xl bg-offWhite border border-softMint">
-                    <h4 class="font-bold text-forest mb-1">1. Menemukan Fasilitas Kesehatan Gigi</h4>
-                    <p>Gunakan panel pencarian pada halaman utama untuk menyaring klinik berdasarkan kota (Bandung, Jakarta, Surabaya) dan jenis layanan yang Anda butuhkan.</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-offWhite border border-softMint">
-                    <h4 class="font-bold text-forest mb-1">2. Mengenali Dokter & Jadwal Praktik</h4>
-                    <p>Klik tombol Lihat Detail pada kartu klinik untuk meninjau daftar dokter, layanan yang tersedia, serta jadwal pagi maupun sore sebelum menentukan waktu kunjungan.</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-offWhite border border-softMint">
-                    <h4 class="font-bold text-forest mb-1">3. Persiapan Sebelum Kunjungan</h4>
-                    <p>Catat keluhan utama Anda, bawa identitas diri, dan usahakan hadir 10–15 menit lebih awal dari jadwal pemeriksaan agar proses administrasi lebih nyaman.</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-offWhite border border-softMint">
-                    <h4 class="font-bold text-forest mb-1">4. Menjaga Kesehatan Gigi Berkala</h4>
-                    <p>Sikat gigi dua kali sehari dan lakukan pemeriksaan rutin setiap 6 bulan sekali. Gunakan pengingat tindak lanjut di dashboard pasien untuk merencanakan kontrol berikutnya.</p>
-                </div>
-            </div>
-            <div class="px-6 py-4 bg-lightGrey/60 border-t border-lightGrey flex items-center justify-between gap-3">
-                <span class="text-xs text-darkText/65">Akses gratis • Tanpa perlu login</span>
-                <button class="inline-flex items-center gap-2 px-5 py-2.5 bg-forest hover:bg-deepTeal text-white text-sm font-semibold rounded-xl transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                    <a href="DENTIFY-Patient-Guide.pdf" target="_blank">
-                    Unduh PDF Gratis
-                    </a>
-                </button>
             </div>
         </div>
     </div>
@@ -1068,49 +1017,6 @@
             const active = document.getElementById(`tab-${tabName}`);
             active.classList.add('bg-forest', 'text-white');
             active.classList.remove('text-darkText/75');
-        }
-
-        // DIRECT VALID PDF DOWNLOAD GENERATOR (No external library required)
-        function downloadPatientGuidePDF() {
-            const pdfLines = [
-                '%PDF-1.4',
-                '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
-                '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
-                '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj',
-                '4 0 obj << /Length 420 >> stream',
-                'BT /F1 20 Tf 50 760 Td (DENTIFY Patient Guide) Tj',
-                '0 -26 Td /F1 12 Tf (Your Dental Care, Connected.) Tj',
-                '0 -40 Td (1. Temukan Fasilitas: Gunakan kolom pencarian berdasarkan kota dan layanan.) Tj',
-                '0 -22 Td (2. Kenali Dokter: Buka Lihat Detail untuk melihat jadwal praktik.) Tj',
-                '0 -22 Td (3. Rencanakan Reservasi: Pilih jadwal kunjungan yang paling sesuai.) Tj',
-                '0 -22 Td (4. Pemeriksaan Rutin: Disarankan setiap 6 bulan sekali.) Tj',
-                '0 -40 Td (Dokumen ini dapat diakses gratis tanpa login.) Tj ET',
-                'endstream endobj',
-                '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj',
-                'xref',
-                '0 6',
-                '0000000000 65535 f ',
-                '0000000010 00000 n ',
-                '0000000060 00000 n ',
-                '0000000117 00000 n ',
-                '0000000241 00000 n ',
-                '0000000712 00000 n ',
-                'trailer << /Size 6 /Root 1 0 R >>',
-                'startxref',
-                '785',
-                '%%EOF'
-            ].join('\n');
-
-            const blob = new Blob([pdfLines], { type: 'application/pdf' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Panduan-Pasien-DENTIFY.pdf';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showToast('Mengunduh Panduan-Pasien-DENTIFY.pdf secara gratis...');
         }
 
         // Modal Helpers
