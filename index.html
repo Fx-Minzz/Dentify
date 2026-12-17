@@ -48,7 +48,7 @@ DENTIFY
 <div class="faq-item"><button class="faq-question">Bagaimana cara menjadi mitra DENTIFY?<span class="plus">＋</span></button><div class="faq-answer">Calon mitra dapat memulai dengan mengunduh ebook, kemudian menghubungi tim DENTIFY untuk mendiskusikan kebutuhan dan peluang kerja sama.</div></div>
 </div></div></section>
 <section class="section download-section" id="download"><div class="container"><div class="formbox"><div class="section-head" style="margin-bottom:15px"><div class="eyebrow">Free digital guide</div><h2 class="serif">Ambil ebook gratis DENTIFY.</h2><p>Isi formulir berikut untuk melihat simulasi proses mendapatkan ebook.</p></div>
-<form id="leadForm" class="form-grid"><div class="field-wrap"><label for="name">Nama lengkap</label><input class="field" id="name" name="name" placeholder="Nama Anda" required></div><div class="field-wrap"><label for="email">Email aktif</label><input class="field" id="email" name="email" type="email" placeholder="nama@email.com" required></div><div class="field-wrap full"><label for="clinic">Nama klinik</label><input class="field" id="clinic" name="clinic" placeholder="Nama klinik (opsional)"></div><div class="field-wrap full"><button class="btn" type="submit" style="width:100%">Kirim & Dapatkan Ebook ↗</button></div></form><p class="form-note">Prototype front-end: formulir belum mengirim atau menyimpan data. Integrasi email dan file ebook dapat ditambahkan saat pengembangan.</p></div></div></section>
+<form id="leadForm" class="form-grid"><div class="field-wrap"><label for="name">Nama lengkap</label><input class="field" id="name" name="name" placeholder="Nama Anda" required></div><div class="field-wrap"><label for="email">Email aktif</label><input class="field" id="email" name="email" type="email" placeholder="nama@email.com" required></div><div class="field-wrap full"><label for="clinic">Nama klinik</label><input class="field" id="clinic" name="clinic" placeholder="Nama klinik (opsional)"></div><div class="field-wrap full"><button class="btn" type="submit" style="width:100%">Kirim & Dapatkan Ebook ↗</button></div></form><p class="form-note">Setelah formulir valid, ebook PDF DENTIFY akan dibuka di tab baru. Data formulir belum dikirim atau disimpan ke server.</p><p class="form-note"><a href="./DENTIFY-Dental-Clinic-Operational-Guide.pdf" target="_blank" rel="noopener">Klik di sini jika ebook tidak terbuka otomatis.</a></p></div></div></section>
 <section class="final-cta"><div class="container cta-inner"><div class="eyebrow">Let's grow together</div><h2 class="serif">Bertumbuh bersama, untuk pelayanan gigi yang lebih baik.</h2><p>Jadilah bagian dari perjalanan DENTIFY dalam mendukung pengelolaan klinik gigi yang lebih terorganisir dan terhubung.</p><button class="btn" id="partnerBtn">Tertarik Menjadi Mitra? ↗</button></div></section>
 </main>
 <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="#home" style="color:#f4f7ed">DENTIFY<span style="color:#b9ce9c">.</span></a><p>Ekosistem digital yang mendukung pengelolaan klinik gigi dan pengalaman pelayanan yang lebih terhubung.</p></div><div><h4>Jelajahi</h4><div class="footer-links"><a href="#about">Tentang DENTIFY</a><a href="#solutions">Tantangan Klinik</a><a href="#ecosystem">Ekosistem</a><a href="#ebook">Ebook Gratis</a></div></div><div><h4>Untuk Mitra</h4><div class="footer-links"><a href="#download">Unduh Panduan</a><a href="#faq">Pertanyaan Umum</a><a href="#home">Kemitraan Klinik</a></div></div><div><h4>Informasi</h4><div class="footer-links"><a href="#home">Beranda</a><a href="#faq">FAQ</a><a href="#download">Hubungi Kami</a></div></div></div><div class="footer-bottom"><span>© 2026 DENTIFY. All rights reserved.</span><span>Designed for better dental care · Green Agriculture visual theme</span></div></div></footer>
@@ -62,7 +62,22 @@ const modal=document.getElementById('modal');
 function showModal(title,message){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=message;modal.classList.add('show')}
 document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
-document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('name').value.trim();showModal('Formulir berhasil disimulasikan!',`Terima kasih, ${name}. Pada website produksi, ebook dapat dikirim ke email yang didaftarkan.`);e.target.reset()});
+document.getElementById('leadForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  if(!form.reportValidity()) return;
+  const name=document.getElementById('name').value.trim();
+
+  // Buka PDF secara langsung dari folder yang sama dengan index.html.
+  const ebookWindow=window.open('./DENTIFY-Dental-Clinic-Operational-Guide.pdf','_blank');
+
+  if(ebookWindow){
+    showModal('Ebook DENTIFY siap dibaca!',`Terima kasih, ${name}. Ebook DENTIFY telah dibuka di tab baru. Kamu juga dapat mengunduhnya dari tab tersebut.`);
+  }else{
+    showModal('Ebook DENTIFY siap dibuka!',`Terima kasih, ${name}. Browser mungkin memblokir tab baru. Gunakan tautan ebook di bawah ini untuk membukanya.`);
+  }
+  form.reset();
+});
 document.getElementById('partnerBtn').addEventListener('click',()=>showModal('Mari bertumbuh bersama!','Bagian ini nantinya dapat dihubungkan ke formulir kemitraan, WhatsApp bisnis, atau email resmi DENTIFY.'));
 </script>
 </body>
