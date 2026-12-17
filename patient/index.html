@@ -603,19 +603,23 @@
                     </p>
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3">
                         <!-- Button 1: Baca Panduan -->
-                        <button onclick="openModal('guide-modal')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white hover:bg-offWhite text-forest border border-forest/25 text-sm font-semibold rounded-xl shadow-sm transition-all">
+                        <button class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white hover:bg-offWhite text-forest border border-forest/25 text-sm font-semibold rounded-xl shadow-sm transition-all">
                             <svg class="w-4 h-4 text-tealBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                             </svg>
-                            Baca Panduan
+                            <a href="DENTIFY-Patient-Guide.pdf" target="_blank">
+                              Baca Panduan
+                            </a>
                         </button>
 
                         <!-- Button 2: Unduh Gratis (Direct PDF Download) -->
-                        <button onclick="downloadPatientGuidePDF()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-forest hover:bg-deepTeal text-white text-sm font-semibold rounded-xl shadow-sm transition-all">
+                        <button class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-forest hover:bg-deepTeal text-white text-sm font-semibold rounded-xl shadow-sm transition-all">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                             </svg>
+                            <a href="DENTIFY-Patient-Guide.pdf" target="_blank">
                             Unduh Gratis
+                            </a>
                         </button>
                     </div>
                     <p class="text-xs font-medium text-deepTeal/80 mt-4">
@@ -824,9 +828,11 @@
             </div>
             <div class="px-6 py-4 bg-lightGrey/60 border-t border-lightGrey flex items-center justify-between gap-3">
                 <span class="text-xs text-darkText/65">Akses gratis • Tanpa perlu login</span>
-                <button onclick="downloadPatientGuidePDF()" class="inline-flex items-center gap-2 px-5 py-2.5 bg-forest hover:bg-deepTeal text-white text-sm font-semibold rounded-xl transition-colors">
+                <button class="inline-flex items-center gap-2 px-5 py-2.5 bg-forest hover:bg-deepTeal text-white text-sm font-semibold rounded-xl transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <a href="DENTIFY-Patient-Guide.pdf" target="_blank">
                     Unduh PDF Gratis
+                    </a>
                 </button>
             </div>
         </div>
