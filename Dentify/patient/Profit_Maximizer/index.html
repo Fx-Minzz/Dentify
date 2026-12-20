@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DENTIFY — Profit Maximizer Pasien | Perawatan Melampaui Satu Kunjungan</title>
+  <meta name="description" content="Temukan program perawatan gigi yang dirancang untuk membantu Anda merencanakan, mengoordinasikan, dan melanjutkan perjalanan perawatan gigi bersama klinik mitra tepercaya." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepGreen: '#205B49',
+            darkGreen: '#174D3D',
+            mintGreen: '#DFF0E8',
+            softMint: '#EAF4ED',
+            ink: '#1A2B25',
+            muted: '#4F635C',
+            line: '#D3E3DC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 10px 30px -12px rgba(23, 77, 61, 0.12)',
+            modal: '0 28px 70px -18px rgba(15, 46, 36, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #1A2B25;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+    }
+    .program-card {
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .program-card:hover {
+      transform: translateY(-4px);
+      border-color: #205B49;
+      box-shadow: 0 18px 38px -14px rgba(23, 77, 61, 0.18);
+    }
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s ease;
+    }
+    .faq-item.open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-chevron {
+      transition: transform 0.22s ease;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(45deg);
+    }
+    #backToTop {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #backToTop.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="bg-white text-ink antialiased">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between gap-4">
+        <!-- Logo -->
+        <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-deepGreen flex items-center justify-center shadow-sm group-hover:bg-darkGreen transition-colors">
+            <svg class="w-6 h-6 text-mintGreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M7.5 4.5C5.2 4.5 4 6.1 4 8.4C4 10.6 5.2 12.2 6.3 13.7L7.8 19.6C8.1 20.6 9.5 20.7 9.9 19.7L12 14.8L14.1 19.7C14.5 20.7 15.9 20.6 16.2 19.6L17.7 13.7C18.8 12.2 20 10.6 20 8.4C20 6.1 18.8 4.5 16.5 4.5C14.7 4.5 13.4 5.4 12 5.4C10.6 5.4 9.3 4.5 7.5 4.5Z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display text-lg font-extrabold tracking-tight text-darkGreen">DENTIFY</span>
+            <span class="block text-[11px] font-medium text-muted">Profit Maximizer Pasien</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted" aria-label="Navigasi utama">
+          <a href="#beranda" class="hover:text-deepGreen transition-colors py-1">Beranda</a>
+          <a href="#program" class="hover:text-deepGreen transition-colors py-1">Program Kami</a>
+          <a href="#cara-kerja" class="hover:text-deepGreen transition-colors py-1">Cara Kerja</a>
+          <a href="#faq" class="hover:text-deepGreen transition-colors py-1">FAQ</a>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <button type="button" data-open-pdf class="inline-flex items-center gap-2 rounded-xl bg-deepGreen px-4 py-2.5 text-sm font-semibold text-white hover:bg-darkGreen transition-colors shadow-sm cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+            Baca Panduan Program
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button type="button" id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-line text-darkGreen hover:bg-softMint transition-colors" aria-label="Buka atau tutup menu navigasi" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg id="menuIconOpen" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobileDrawer" class="md:hidden hidden pb-5 pt-2 border-t border-line space-y-2">
+        <a href="#beranda" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-softMint">Beranda</a>
+        <a href="#program" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-softMint">Program Kami</a>
+        <a href="#cara-kerja" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-softMint">Cara Kerja</a>
+        <a href="#faq" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-softMint">FAQ</a>
+        <div class="pt-2">
+          <button type="button" data-open-pdf class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-deepGreen px-4 py-3 text-sm font-semibold text-white hover:bg-darkGreen transition-colors">
+            Baca Panduan Program
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-softMint/80 via-white to-white pt-12 pb-20 lg:pt-20 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full bg-mintGreen px-4 py-1.5 text-xs font-semibold tracking-wide text-darkGreen border border-line">
+            <span class="w-2 h-2 rounded-full bg-deepGreen"></span>
+            DENTIFY Profit Maximizer Pasien · Kesinambungan Perawatan Klinik
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-darkGreen leading-[1.08]">
+            Perawatan Melampaui Satu Kunjungan.
+          </h1>
+
+          <p class="text-lg sm:text-xl text-muted leading-relaxed max-w-2xl">
+            Temukan program perawatan gigi yang dirancang untuk membantu Anda merencanakan, mengoordinasikan, dan melanjutkan perjalanan perawatan gigi bersama klinik mitra tepercaya.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <a href="#program" class="inline-flex items-center justify-center gap-2 rounded-xl bg-deepGreen px-6 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-darkGreen transition-all shadow-card">
+              Jelajahi Program
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <button type="button" data-open-pdf class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-darkGreen border border-line hover:bg-softMint transition-colors cursor-pointer">
+              <svg class="w-4 h-4 text-deepGreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              Baca Panduan Program
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4 pt-4 border-t border-line/80 text-xs text-muted">
+            <div class="flex items-start gap-2.5">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-mintGreen text-darkGreen flex items-center justify-center font-bold shrink-0">✓</span>
+              <span><strong class="text-ink">Pilihan sukarela:</strong> Tanpa kewajiban atau tekanan untuk bergabung.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-mintGreen text-darkGreen flex items-center justify-center font-bold shrink-0">✓</span>
+              <span><strong class="text-ink">Dikelola klinik:</strong> Kelayakan &amp; ketentuan ditetapkan klinik mitra.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-mintGreen text-darkGreen flex items-center justify-center font-bold shrink-0">✓</span>
+              <span><strong class="text-ink">Pembayaran langsung:</strong> Diselesaikan langsung di klinik mitra.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Realistic Inline SVG Dental Care Visual -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-white border border-line p-5 sm:p-6 shadow-card">
+            <svg viewBox="0 0 460 390" class="w-full h-auto rounded-2xl" role="img" aria-label="Ilustrasi perencanaan perawatan gigi dan koordinasi klinik">
+              <defs>
+                <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#EAF4ED" />
+                  <stop offset="100%" stop-color="#DFF0E8" />
+                </linearGradient>
+                <linearGradient id="toothGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#F2F9F5" />
+                </linearGradient>
+              </defs>
+              <rect width="460" height="390" rx="20" fill="url(#heroBg)" />
+              <circle cx="385" cy="78" r="56" fill="#205B49" opacity="0.08" />
+              <circle cx="76" cy="322" r="72" fill="#174D3D" opacity="0.06" />
+
+              <!-- Floating Schedule Card -->
+              <rect x="34" y="36" width="194" height="92" rx="14" fill="#FFFFFF" stroke="#C8DDD3" />
+              <rect x="50" y="54" width="70" height="9" rx="4.5" fill="#205B49" opacity="0.85" />
+              <rect x="50" y="72" width="144" height="7" rx="3.5" fill="#9EB3AB" opacity="0.55" />
+              <rect x="50" y="96" width="114" height="16" rx="8" fill="#DFF0E8" />
+              <text x="107" y="107" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" fill="#174D3D">Kontrol &amp; Rencana</text>
+
+              <!-- Floating Transparency Card -->
+              <rect x="246" y="256" width="180" height="98" rx="14" fill="#FFFFFF" stroke="#C8DDD3" />
+              <circle cx="272" cy="285" r="11" fill="#DFF0E8" />
+              <path d="M268 285l3 3 5-6" stroke="#174D3D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="292" y="278" width="112" height="8" rx="4" fill="#174D3D" opacity="0.85" />
+              <rect x="262" y="308" width="146" height="7" rx="3.5" fill="#9EB3AB" opacity="0.55" />
+              <rect x="262" y="325" width="106" height="7" rx="3.5" fill="#9EB3AB" opacity="0.45" />
+
+              <!-- Central Stylized Tooth Silhouette -->
+              <path d="M168 118C144 118 128 138 128 166C128 193 142 213 156 232L172 308C176 325 196 327 203 310L230 246L257 310C264 327 284 325 288 308L304 232C318 213 332 193 332 166C332 138 316 118 292 118C268 118 250 132 230 132C210 132 192 118 168 118Z" fill="url(#toothGrad)" stroke="#205B49" stroke-width="3" stroke-linejoin="round" />
+              <path d="M174 156C166 167 166 182 174 195" stroke="#205B49" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.55" />
+              <circle cx="332" cy="126" r="24" fill="#205B49" />
+              <path d="M323 126l6 6 12-13" stroke="#DFF0E8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <p class="mt-3 text-xs text-muted text-center">
+              Platform informasi &amp; koordinasi — layanan klinis diberikan langsung oleh klinik mitra.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Catalog -->
+  <section id="program" class="py-20 lg:py-24 bg-white border-t border-line/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-deepGreen">Katalog Program</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-darkGreen mt-2">
+          Jelajahi Program Perawatan Kami
+        </h2>
+        <p class="text-muted text-base sm:text-lg mt-3">
+          Temukan berbagai cara untuk menyusun dan melanjutkan perjalanan perawatan gigi Anda bersama klinik mitra.
+        </p>
+        <p class="text-xs text-muted mt-2">
+          Catatan: Ketersediaan program tidak otomatis ada di semua klinik mitra dan ditentukan oleh masing-masing klinik.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-7">
+        <!-- Program 01 -->
+        <article class="program-card rounded-2xl bg-white border border-line p-7 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="rounded-full bg-softMint px-3 py-1 text-xs font-bold text-darkGreen">PROGRAM 01</span>
+              <span class="text-xs font-medium text-muted">Clinically Guided Care Plan</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-darkGreen">Rencana Perawatan Gigi Terpandu Anda</h3>
+            <p class="text-sm text-muted mt-2.5 leading-relaxed">
+              Program untuk membantu pasien memahami tahapan perawatan berdasarkan rencana yang disusun dokter gigi setelah pemeriksaan.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-ink">
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Informasi perawatan bertahap</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Perkiraan jadwal kunjungan</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Perkiraan biaya per tahap</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Perkiraan total biaya</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Alternatif yang tersedia dijelaskan oleh dokter gigi</span></li>
+            </ul>
+          </div>
+          <div class="mt-7 pt-4 border-t border-line/70 space-y-3">
+            <p class="text-xs text-muted">Ketersediaan ditentukan oleh masing-masing klinik mitra setelah evaluasi klinis.</p>
+            <button type="button" data-program="care-plan" class="w-full rounded-xl bg-deepGreen px-4 py-3 text-sm font-semibold text-white hover:bg-darkGreen transition-colors cursor-pointer">
+              Lihat Detail Program
+            </button>
+          </div>
+        </article>
+
+        <!-- Program 02 -->
+        <article class="program-card rounded-2xl bg-white border border-line p-7 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="rounded-full bg-softMint px-3 py-1 text-xs font-bold text-darkGreen">PROGRAM 02</span>
+              <span class="text-xs font-medium text-muted">Preventive &amp; Recall Program</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-darkGreen">Tetap Terarah dalam Perawatan Gigi Anda</h3>
+            <p class="text-sm text-muted mt-2.5 leading-relaxed">
+              Program yang membantu pasien menjaga kesinambungan pemeriksaan dan kontrol berdasarkan interval yang disarankan tenaga profesional.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-ink">
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Pengingat pemeriksaan gigi</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Informasi kunjungan lanjutan</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Koordinasi penjadwalan kontrol ulang</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Informasi layanan preventif</span></li>
+            </ul>
+          </div>
+          <div class="mt-7 pt-4 border-t border-line/70 space-y-3">
+            <p class="text-xs text-muted">Ketersediaan mengikuti kebijakan klinik mitra dan interval anjuran tenaga profesional.</p>
+            <button type="button" data-program="recall" class="w-full rounded-xl bg-deepGreen px-4 py-3 text-sm font-semibold text-white hover:bg-darkGreen transition-colors cursor-pointer">
+              Lihat Detail Program
+            </button>
+          </div>
+        </article>
+
+        <!-- Program 03 -->
+        <article class="program-card rounded-2xl bg-white border border-line p-7 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="rounded-full bg-softMint px-3 py-1 text-xs font-bold text-darkGreen">PROGRAM 03</span>
+              <span class="text-xs font-medium text-muted">Family Visit Coordination</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-darkGreen">Kunjungan Keluarga yang Lebih Terkoordinasi</h3>
+            <p class="text-sm text-muted mt-2.5 leading-relaxed">
+              Program yang membantu pasien mengoordinasikan kunjungan beberapa anggota keluarga ke klinik yang sama.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-ink">
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Koordinasi jadwal beberapa anggota keluarga</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Informasi kunjungan individual</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Koordinasi kunjungan klinik</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-deepGreen font-bold">•</span><span>Catatan pasien dan persetujuan terpisah</span></li>
+            </ul>
+          </div>
+          <div class="mt-7 pt-4 border-t border-line/70 space-y-3">
+            <p class="text-xs text-muted">Bergantung pada kapasitas klinik mitra dan persetujuan masing-masing anggota.</p>
+            <button type="button" data-program="family" class="w-full rounded-xl bg-deepGreen px-4 py-3 text-sm font-semibold text-white hover:bg-darkGreen transition-colors cursor-pointer">
+              Lihat Detail Program
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="cara-kerja" class="py-20 lg:py-24 bg-softMint/70 border-y border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-deepGreen">Cara Kerja</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-darkGreen mt-2">
+          Perjalanan Perawatan Anda
+        </h2>
+        <p class="text-muted text-base mt-2.5">
+          Enam langkah yang jelas dan sukarela, mulai dari mengenal opsi program hingga kunjungan langsung di klinik.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="rounded-2xl bg-white border border-line p-6 shadow-card">
+          <div class="w-9 h-9 rounded-lg bg-mintGreen text-darkGreen font-display font-extrabold flex items-center justify-center text-sm mb-4">1</div>
+          <h3 class="font-display text-base font-bold text-darkGreen uppercase tracking-wide">Temukan</h3>
+          <p class="text-sm text-muted mt-1.5">Pasien menemukan program.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-line p-6 shadow-card">
+          <div class="w-9 h-9 rounded-lg bg-mintGreen text-darkGreen font-display font-extrabold flex items-center justify-center text-sm mb-4">2</div>
+          <h3 class="font-display text-base font-bold text-darkGreen uppercase tracking-wide">Evaluasi</h3>
+          <p class="text-sm text-muted mt-1.5">Pasien mempelajari program dan berkonsultasi dengan klinik jika diperlukan.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-line p-6 shadow-card">
+          <div class="w-9 h-9 rounded-lg bg-mintGreen text-darkGreen font-display font-extrabold flex items-center justify-center text-sm mb-4">3</div>
+          <h3 class="font-display text-base font-bold text-darkGreen uppercase tracking-wide">Rencanakan</h3>
+          <p class="text-sm text-muted mt-1.5">Klinik atau dokter menjelaskan rencana, jadwal, dan biaya.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-line p-6 shadow-card">
+          <div class="w-9 h-9 rounded-lg bg-mintGreen text-darkGreen font-display font-extrabold flex items-center justify-center text-sm mb-4">4</div>
+          <h3 class="font-display text-base font-bold text-darkGreen uppercase tracking-wide">Putuskan</h3>
+          <p class="text-sm text-muted mt-1.5">Pasien mempertimbangkan dan memberikan persetujuan secara sukarela.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-line p-6 shadow-card">
+          <div class="w-9 h-9 rounded-lg bg-mintGreen text-darkGreen font-display font-extrabold flex items-center justify-center text-sm mb-4">5</div>
+          <h3 class="font-display text-base font-bold text-darkGreen uppercase tracking-wide">Jadwalkan</h3>
+          <p class="text-sm text-muted mt-1.5">Pasien mengatur jadwal dengan klinik.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-line p-6 shadow-card">
+          <div class="w-9 h-9 rounded-lg bg-mintGreen text-darkGreen font-display font-extrabold flex items-center justify-center text-sm mb-4">6</div>
+          <h3 class="font-display text-base font-bold text-darkGreen uppercase tracking-wide">Kunjungi</h3>
+          <p class="text-sm text-muted mt-1.5">Pasien datang ke klinik dan melakukan pembayaran secara langsung.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose a Care Program? -->
+  <section class="py-20 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-deepGreen">Manfaat Utama</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-darkGreen mt-2">
+          Mengapa Memilih Program Perawatan?
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="rounded-2xl bg-softMint/55 border border-line p-6">
+          <div class="w-11 h-11 rounded-xl bg-mintGreen text-darkGreen flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-darkGreen">Perencanaan Lebih Baik</h3>
+          <p class="text-sm text-muted mt-1.5">Informasi jadwal dan tahapan perawatan lebih terorganisasi.</p>
+        </div>
+        <div class="rounded-2xl bg-softMint/55 border border-line p-6">
+          <div class="w-11 h-11 rounded-xl bg-mintGreen text-darkGreen flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><line x1="8" y1="13" x2="16" y2="13" /><line x1="8" y1="17" x2="13" y2="17" /></svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-darkGreen">Informasi Transparan</h3>
+          <p class="text-sm text-muted mt-1.5">Pasien dapat memahami cakupan dan perkiraan biaya.</p>
+        </div>
+        <div class="rounded-2xl bg-softMint/55 border border-line p-6">
+          <div class="w-11 h-11 rounded-xl bg-mintGreen text-darkGreen flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-darkGreen">Perawatan Terstruktur</h3>
+          <p class="text-sm text-muted mt-1.5">Pasien lebih mudah memahami proses perawatan.</p>
+        </div>
+        <div class="rounded-2xl bg-softMint/55 border border-line p-6">
+          <div class="w-11 h-11 rounded-xl bg-mintGreen text-darkGreen flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-darkGreen">Koordinasi Keluarga</h3>
+          <p class="text-sm text-muted mt-1.5">Kunjungan keluarga dapat dikoordinasikan dengan lebih mudah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Guide — PDF Access -->
+  <section id="panduan-pdf" class="py-20 lg:py-24 bg-softMint border-y border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-white border border-line p-8 sm:p-10 lg:p-12 shadow-card grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-flex items-center gap-2 rounded-full bg-mintGreen px-3.5 py-1 text-xs font-bold text-darkGreen">
+            Panduan Program · Akses PDF
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-darkGreen">
+            Pahami Program Perawatan Anda Lebih Baik
+          </h2>
+          <p class="text-muted text-base leading-relaxed">
+            Baca panduan lengkap DENTIFY Patient Profit Maximizer untuk memahami program, perjalanan pasien, informasi penting, dan cara klinik mitra menyediakan layanan ini.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="button" data-open-pdf class="inline-flex items-center justify-center gap-2 rounded-xl bg-deepGreen px-6 py-3.5 text-sm font-semibold text-white hover:bg-darkGreen transition-colors cursor-pointer">
+              Baca Panduan PDF
+            </button>
+            <a href="https://fx-minzz.github.io/Dentify/Dentify/patient/Profit_Maximizer/DENTIFY_Patient_Profit_Maximizer.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl bg-softMint px-6 py-3.5 text-sm font-semibold text-darkGreen border border-line hover:bg-mintGreen transition-colors">
+              Buka di Tab Baru
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-softMint/70 border border-line p-6 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-deepGreen text-mintGreen flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="13" y2="17" />
+              </svg>
+            </div>
+            <div class="space-y-1 text-sm">
+              <p class="font-display font-bold text-darkGreen text-base">DENTIFY Patient Profit Maximizer</p>
+              <p class="text-muted"><span class="font-semibold text-ink">Format:</span> PDF</p>
+              <p class="text-xs text-muted break-all pt-1">
+                https://fx-minzz.github.io/Dentify/Dentify/patient/Profit_Maximizer/DENTIFY_Patient_Profit_Maximizer.pdf
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="py-20 lg:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-deepGreen">Pertanyaan yang Sering Diajukan</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-darkGreen mt-2">
+          Jawaban Jelas Sebelum Anda Memutuskan
+        </h2>
+      </div>
+
+      <div id="faqContainer" class="space-y-3.5"></div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-20 bg-darkGreen text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold">
+        Lanjutkan Perjalanan Perawatan Gigi Anda.
+      </h2>
+      <p class="text-mintGreen/90 text-base sm:text-lg max-w-2xl mx-auto">
+        Jelajahi program yang tersedia dan temukan bagaimana klinik mitra dapat membantu Anda menyusun perawatan gigi.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+        <a href="#program" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-mintGreen px-6 py-3.5 text-sm sm:text-base font-bold text-darkGreen hover:bg-white transition-colors">
+          Jelajahi Program
+        </a>
+        <button type="button" data-open-pdf class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-mintGreen/40 px-6 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-white/10 transition-colors cursor-pointer">
+          Baca Panduan Program
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#0F3328] text-mintGreen/85 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div class="space-y-3">
+          <p class="font-display text-xl font-extrabold text-white">DENTIFY</p>
+          <p class="text-sm leading-relaxed text-mintGreen/80">
+            Platform informasi dan penemuan digital yang menghubungkan pasien dengan klinik mitra gigi untuk koordinasi perawatan yang lebih jelas.
+          </p>
+        </div>
+        <div class="space-y-2.5 text-sm">
+          <p class="font-semibold text-white uppercase tracking-wider text-xs">Navigasi</p>
+          <ul class="space-y-2">
+            <li><a href="#beranda" class="hover:text-white transition-colors">Beranda</a></li>
+            <li><a href="#program" class="hover:text-white transition-colors">Program Perawatan Pasien</a></li>
+            <li><a href="#cara-kerja" class="hover:text-white transition-colors">Cara Kerja</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="space-y-2.5 text-sm">
+          <p class="font-semibold text-white uppercase tracking-wider text-xs">Program Perawatan Pasien</p>
+          <ul class="space-y-2">
+            <li><button type="button" data-program="care-plan" class="hover:text-white transition-colors text-left cursor-pointer">Rencana Perawatan Gigi Terpandu</button></li>
+            <li><button type="button" data-program="recall" class="hover:text-white transition-colors text-left cursor-pointer">Program Pencegahan &amp; Kontrol Ulang</button></li>
+            <li><button type="button" data-program="family" class="hover:text-white transition-colors text-left cursor-pointer">Koordinasi Kunjungan Keluarga</button></li>
+          </ul>
+        </div>
+        <div class="space-y-2.5 text-sm">
+          <p class="font-semibold text-white uppercase tracking-wider text-xs">Panduan PDF</p>
+          <ul class="space-y-2">
+            <li><button type="button" data-open-pdf class="hover:text-white transition-colors text-left cursor-pointer">Baca Panduan PDF</button></li>
+            <li>
+              <a href="https://fx-minzz.github.io/Dentify/Dentify/patient/Profit_Maximizer/DENTIFY_Patient_Profit_Maximizer.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                Buka di Tab Baru
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-mintGreen/70">
+        <p>© 2026 DENTIFY. Hak cipta dilindungi.</p>
+        <p class="max-w-2xl">
+          DENTIFY adalah platform digital yang menghubungkan pasien dengan klinik mitra. Pemeriksaan gigi, penilaian klinis, keputusan perawatan, ketersediaan program, dan layanan disediakan oleh masing-masing klinik serta tenaga profesional gigi yang berwenang.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="backToTop" aria-label="Kembali ke atas" class="fixed bottom-6 right-6 z-30 w-12 h-12 rounded-full bg-deepGreen text-white shadow-modal flex items-center justify-center hover:bg-darkGreen cursor-pointer">
+    ↑
+  </button>
+
+  <!-- Program Detail Modal -->
+  <div id="programModal" class="modal-backdrop fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="programModalTitle">
+    <div class="bg-white rounded-3xl border border-line max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-modal p-6 sm:p-8 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-line pb-4">
+        <div>
+          <span id="programModalCode" class="inline-block rounded-full bg-softMint px-3 py-1 text-xs font-bold text-darkGreen mb-2"></span>
+          <h3 id="programModalTitle" class="font-display text-2xl font-bold text-darkGreen"></h3>
+          <p id="programModalDesc" class="text-sm text-muted mt-1"></p>
+        </div>
+        <button type="button" id="closeProgramModal" aria-label="Tutup detail program" class="w-10 h-10 rounded-xl border border-line text-muted hover:text-darkGreen hover:bg-softMint flex items-center justify-center shrink-0 cursor-pointer">✕</button>
+      </div>
+
+      <dl class="grid sm:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl bg-softMint/60 p-4 border border-line/70">
+          <dt class="font-semibold text-darkGreen">Tujuan Program</dt>
+          <dd id="pmPurpose" class="text-muted mt-1"></dd>
+        </div>
+        <div class="rounded-xl bg-softMint/60 p-4 border border-line/70">
+          <dt class="font-semibold text-darkGreen">Klinik Penyedia</dt>
+          <dd id="pmClinic" class="text-muted mt-1"></dd>
+        </div>
+        <div class="rounded-xl bg-white p-4 border border-line">
+          <dt class="font-semibold text-darkGreen">Yang Termasuk</dt>
+          <dd id="pmIncluded" class="text-muted mt-1"></dd>
+        </div>
+        <div class="rounded-xl bg-white p-4 border border-line">
+          <dt class="font-semibold text-darkGreen">Yang Tidak Termasuk</dt>
+          <dd id="pmExcluded" class="text-muted mt-1"></dd>
+        </div>
+        <div class="rounded-xl bg-white p-4 border border-line">
+          <dt class="font-semibold text-darkGreen">Harga atau Estimasi Biaya</dt>
+          <dd id="pmCost" class="text-muted mt-1"></dd>
+        </div>
+        <div class="rounded-xl bg-white p-4 border border-line">
+          <dt class="font-semibold text-darkGreen">Masa Berlaku</dt>
+          <dd id="pmValidity" class="text-muted mt-1"></dd>
+        </div>
+        <div class="rounded-xl bg-white p-4 border border-line">
+          <dt class="font-semibold text-darkGreen">Kemungkinan Biaya Tambahan</dt>
+          <dd id="pmExtra" class="text-muted mt-1"></dd>
+        </div>
+        <div class="rounded-xl bg-white p-4 border border-line">
+          <dt class="font-semibold text-darkGreen">Ketentuan Pembatalan &amp; Penjadwalan Ulang</dt>
+          <dd id="pmPolicy" class="text-muted mt-1"></dd>
+        </div>
+        <div class="sm:col-span-2 rounded-xl bg-softMint/50 p-4 border border-line">
+          <dt class="font-semibold text-darkGreen">Cara Menghubungi Klinik</dt>
+          <dd id="pmContact" class="text-muted mt-1"></dd>
+        </div>
+      </dl>
+
+      <div id="clinicInfoNotice" class="hidden rounded-xl bg-mintGreen/70 border border-deepGreen/25 p-4 text-xs sm:text-sm text-darkGreen">
+        <strong>Catatan Informasi Klinik (Placeholder):</strong> Pemesanan langsung dan pembayaran online belum aktif di halaman ini. Silakan konfirmasi ketersediaan program, biaya, dan pengaturan jadwal langsung dengan klinik mitra pilihan Anda.
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
+        <button type="button" id="closeProgramModalSecondary" class="rounded-xl border border-line px-5 py-3 text-sm font-semibold text-muted hover:bg-softMint cursor-pointer">
+          Tutup
+        </button>
+        <button type="button" id="continueClinicInfoBtn" class="rounded-xl bg-deepGreen px-5 py-3 text-sm font-semibold text-white hover:bg-darkGreen cursor-pointer">
+          Lanjutkan ke Informasi Klinik
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Viewer Modal -->
+  <div id="pdfModal" class="modal-backdrop fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="bg-white rounded-3xl border border-line w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden shadow-modal">
+      <div class="px-5 py-4 bg-softMint border-b border-line flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <h3 id="pdfModalTitle" class="font-display text-base sm:text-lg font-bold text-darkGreen">
+            DENTIFY Patient Profit Maximizer
+          </h3>
+          <p class="text-xs text-muted">Format: PDF · Penampil Panduan Resmi</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <a href="https://fx-minzz.github.io/Dentify/Dentify/patient/Profit_Maximizer/DENTIFY_Patient_Profit_Maximizer.pdf" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white border border-line px-3.5 py-2 text-xs sm:text-sm font-semibold text-darkGreen hover:bg-mintGreen transition-colors">
+            Buka di Tab Baru
+          </a>
+          <button type="button" id="closePdfModal" aria-label="Tutup penampil PDF" class="rounded-xl bg-deepGreen px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-darkGreen cursor-pointer">
+            Tutup
+          </button>
+        </div>
+      </div>
+
+      <div id="pdfFallbackBox" class="hidden m-5 rounded-2xl bg-softMint border border-line p-6 text-center space-y-3">
+        <p class="font-semibold text-darkGreen">
+          Panduan tidak dapat dibuka. Silakan coba membukanya di tab baru.
+        </p>
+        <a href="https://fx-minzz.github.io/Dentify/Dentify/patient/Profit_Maximizer/DENTIFY_Patient_Profit_Maximizer.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-deepGreen px-5 py-2.5 text-sm font-semibold text-white hover:bg-darkGreen">
+          Buka Panduan PDF di Tab Baru
+        </a>
+      </div>
+
+      <div class="flex-1 bg-[#EEF3F0] relative">
+        <iframe id="pdfFrame" src="" title="DENTIFY Patient Profit Maximizer PDF" class="w-full h-full border-0"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PDF_URL = 'https://fx-minzz.github.io/Dentify/Dentify/patient/Profit_Maximizer/DENTIFY_Patient_Profit_Maximizer.pdf';
+
+      const PROGRAMS = {
+        'care-plan': {
+          code: 'PROGRAM 01 · CLINICALLY GUIDED CARE PLAN',
+          title: 'Rencana Perawatan Gigi Terpandu Anda',
+          desc: 'Program untuk membantu pasien memahami tahapan perawatan berdasarkan rencana yang disusun dokter gigi setelah pemeriksaan.',
+          purpose: 'Memberikan gambaran prioritas perawatan bertahap, alasan klinis, urutan kunjungan, dan alternatif yang tersedia setelah pemeriksaan di klinik.',
+          clinic: 'Akan ditentukan oleh klinik mitra.',
+          included: 'Informasi perawatan bertahap, panduan urutan kunjungan, dan penjelasan opsi oleh dokter gigi.',
+          excluded: 'Persetujuan otomatis untuk seluruh tahap, tindakan tambahan tanpa persetujuan, atau jaminan hasil klinis.',
+          cost: 'Akan ditentukan oleh klinik mitra.',
+          validity: 'Akan ditentukan oleh klinik mitra.',
+          extra: 'Akan ditentukan oleh klinik mitra.',
+          policy: 'Akan ditentukan oleh klinik mitra.',
+          contact: 'Akan ditentukan oleh klinik mitra.'
+        },
+        'recall': {
+          code: 'PROGRAM 02 · PREVENTIVE & RECALL PROGRAM',
+          title: 'Tetap Terarah dalam Perawatan Gigi Anda',
+          desc: 'Program yang membantu pasien menjaga kesinambungan pemeriksaan dan kontrol berdasarkan interval yang disarankan tenaga profesional.',
+          purpose: 'Mendukung kesinambungan pemeriksaan preventif dan koordinasi kontrol ulang secara sukarela sesuai arahan tenaga profesional.',
+          clinic: 'Akan ditentukan oleh klinik mitra.',
+          included: 'Pengingat pemeriksaan gigi, informasi kunjungan lanjutan, koordinasi penjadwalan kontrol ulang, dan informasi layanan preventif.',
+          excluded: 'Kewajiban membeli tindakan berbayar, interval pemasaran pukul rata, atau komunikasi tanpa persetujuan.',
+          cost: 'Akan ditentukan oleh klinik mitra.',
+          validity: 'Akan ditentukan oleh klinik mitra.',
+          extra: 'Akan ditentukan oleh klinik mitra.',
+          policy: 'Akan ditentukan oleh klinik mitra.',
+          contact: 'Akan ditentukan oleh klinik mitra.'
+        },
+        'family': {
+          code: 'PROGRAM 03 · FAMILY VISIT COORDINATION',
+          title: 'Kunjungan Keluarga yang Lebih Terkoordinasi',
+          desc: 'Program yang membantu pasien mengoordinasikan kunjungan beberapa anggota keluarga ke klinik yang sama.',
+          purpose: 'Membantu menyelaraskan jadwal kunjungan beberapa anggota keluarga di klinik yang sama sesuai kapasitas dengan catatan dan persetujuan terpisah.',
+          clinic: 'Akan ditentukan oleh klinik mitra.',
+          included: 'Koordinasi jadwal beberapa anggota keluarga, informasi kunjungan individual, koordinasi kunjungan klinik, dan catatan pasien serta persetujuan terpisah.',
+          excluded: 'Diskon keluarga otomatis, penggabungan rekam medis, atau jaminan slot bersamaan.',
+          cost: 'Akan ditentukan oleh klinik mitra.',
+          validity: 'Akan ditentukan oleh klinik mitra.',
+          extra: 'Akan ditentukan oleh klinik mitra.',
+          policy: 'Akan ditentukan oleh klinik mitra.',
+          contact: 'Akan ditentukan oleh klinik mitra.'
+        }
+      };
+
+      const FAQS = [
+        {
+          q: 'Apakah setiap pasien dapat mengikuti program ini?',
+          a: 'Tidak otomatis. Kesesuaian program ditentukan melalui penilaian klinik atau dokter gigi yang berwenang serta ketersediaan layanan di klinik mitra.'
+        },
+        {
+          q: 'Apakah program ini tersedia di setiap klinik mitra?',
+          a: 'Tidak. Ketersediaan program bergantung pada kebijakan, tenaga, dan kapasitas masing-masing klinik mitra.'
+        },
+        {
+          q: 'Apakah saya harus membeli program?',
+          a: 'Tidak. Mengikuti program bersifat sukarela—Anda bebas bertanya, meminta alternatif, menolak, atau hanya melihat informasi umum tanpa tekanan.'
+        },
+        {
+          q: 'Bagaimana harga program ditentukan?',
+          a: 'Harga, cakupan, dan ketentuan program ditetapkan oleh klinik mitra, bukan oleh DENTIFY.'
+        },
+        {
+          q: 'Di mana saya melakukan pembayaran?',
+          a: 'Pembayaran dilakukan langsung kepada klinik sesuai kebijakan klinik. DENTIFY bukan sistem pembayaran dan tidak memproses transaksi online.'
+        },
+        {
+          q: 'Apakah saya dapat menjadwal ulang atau membatalkan kunjungan?',
+          a: 'Ketentuan penjadwalan ulang dan pembatalan diatur oleh masing-masing klinik mitra dan perlu dikonfirmasi langsung ke klinik.'
+        },
+        {
+          q: 'Apakah DENTIFY menyediakan perawatan gigi?',
+          a: 'Tidak. DENTIFY bukan klinik dan tidak memberikan diagnosis, penilaian klinis, atau tindakan medis/gigi.'
+        }
+      ];
+
+      // Render FAQ Accordion
+      const faqContainer = document.getElementById('faqContainer');
+      faqContainer.innerHTML = FAQS.map((item, idx) => `
+        <div class="faq-item rounded-2xl border border-line bg-white overflow-hidden ${idx === 0 ? 'open' : ''}">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-darkGreen hover:bg-softMint/50 transition-colors cursor-pointer" aria-expanded="${idx === 0}">
+            <span>${item.q}</span>
+            <span class="faq-chevron text-xl font-bold text-deepGreen shrink-0">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-inner">
+              <p class="px-6 pb-5 pt-1 text-sm text-muted leading-relaxed">${item.a}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      faqContainer.querySelectorAll('.faq-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      // Mobile Menu
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+
+      function setMobileMenu(open) {
+        mobileDrawer.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+      }
+      menuBtn.addEventListener('click', () => setMobileMenu(mobileDrawer.classList.contains('hidden')));
+      mobileDrawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // Back to Top
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        backToTop.classList.toggle('visible', window.scrollY > 420);
+      }, { passive: true });
+      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Program Detail Modal
+      const programModal = document.getElementById('programModal');
+      const clinicInfoNotice = document.getElementById('clinicInfoNotice');
+
+      function openProgramModal(key) {
+        const data = PROGRAMS[key];
+        if (!data) return;
+        document.getElementById('programModalCode').textContent = data.code;
+        document.getElementById('programModalTitle').textContent = data.title;
+        document.getElementById('programModalDesc').textContent = data.desc;
+        document.getElementById('pmPurpose').textContent = data.purpose;
+        document.getElementById('pmClinic').textContent = data.clinic;
+        document.getElementById('pmIncluded').textContent = data.included;
+        document.getElementById('pmExcluded').textContent = data.excluded;
+        document.getElementById('pmCost').textContent = data.cost;
+        document.getElementById('pmValidity').textContent = data.validity;
+        document.getElementById('pmExtra').textContent = data.extra;
+        document.getElementById('pmPolicy').textContent = data.policy;
+        document.getElementById('pmContact').textContent = data.contact;
+        clinicInfoNotice.classList.add('hidden');
+        programModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeProgramModal() {
+        programModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-program]').forEach((btn) => {
+        btn.addEventListener('click', () => openProgramModal(btn.getAttribute('data-program')));
+      });
+      document.getElementById('closeProgramModal').addEventListener('click', closeProgramModal);
+      document.getElementById('closeProgramModalSecondary').addEventListener('click', closeProgramModal);
+      document.getElementById('continueClinicInfoBtn').addEventListener('click', () => {
+        clinicInfoNotice.classList.remove('hidden');
+      });
+      programModal.addEventListener('click', (e) => {
+        if (e.target === programModal) closeProgramModal();
+      });
+
+      // PDF Viewer Modal
+      const pdfModal = document.getElementById('pdfModal');
+      const pdfFrame = document.getElementById('pdfFrame');
+      const pdfFallbackBox = document.getElementById('pdfFallbackBox');
+      let pdfLoadTimer = null;
+
+      function openPdfModal() {
+        pdfFallbackBox.classList.add('hidden');
+        pdfModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        pdfFrame.src = PDF_URL;
+
+        clearTimeout(pdfLoadTimer);
+        pdfLoadTimer = setTimeout(() => {
+          try {
+            const doc = pdfFrame.contentDocument;
+            if (!doc || doc.body.childElementCount === 0) {
+              pdfFallbackBox.classList.remove('hidden');
+            }
+          } catch (_) {
+            // Frame lintas-asal normal saat penampil PDF eksternal memuat dokumen
+          }
+        }, 4500);
+      }
+
+      function closePdfModal() {
+        clearTimeout(pdfLoadTimer);
+        pdfModal.classList.remove('open');
+        pdfFrame.src = '';
+        document.body.style.overflow = '';
+      }
+
+      pdfFrame.addEventListener('error', () => {
+        pdfFallbackBox.classList.remove('hidden');
+      });
+
+      document.querySelectorAll('[data-open-pdf]').forEach((btn) => {
+        btn.addEventListener('click', openPdfModal);
+      });
+      document.getElementById('closePdfModal').addEventListener('click', closePdfModal);
+      pdfModal.addEventListener('click', (e) => {
+        if (e.target === pdfModal) closePdfModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (pdfModal.classList.contains('open')) closePdfModal();
+          if (programModal.classList.contains('open')) closeProgramModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
