@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DENTIFY — Partner Core Offer | Integrated Clinic Management Platform</title>
+  <meta name="description" content="Penawaran utama DENTIFY untuk klinik gigi sebagai mitra pengguna platform. One Platform. Connected Clinic Operations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #205B49;
+      --dark-green: #174D3D;
+      --mint: #DFF0E8;
+      --soft-mint: #EAF4ED;
+      --white: #FFFFFF;
+      --text-dark: #1F2933;
+      --text-secondary: #52606D;
+      --border: #D5E2DC;
+      --bg-subtle: #F7FAF8;
+      --shadow-sm: 0 2px 10px rgba(23, 77, 61, 0.05);
+      --shadow-md: 0 12px 32px rgba(23, 77, 61, 0.09);
+      --shadow-lg: 0 24px 60px rgba(16, 46, 36, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --max-w: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Funnel Strip */
+    .funnel-strip {
+      background: var(--dark-green);
+      color: var(--mint);
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .funnel-strip .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .funnel-steps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .funnel-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(223,240,232,0.28);
+      color: rgba(255,255,255,0.82);
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .funnel-pill.active {
+      background: var(--mint);
+      color: var(--dark-green);
+      border-color: var(--mint);
+      font-weight: 700;
+    }
+    .funnel-note {
+      font-size: 11.5px;
+      color: rgba(223,240,232,0.85);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--dark-green);
+    }
+    .brand-sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--dark-green); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--soft-mint);
+      color: var(--dark-green);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--mint); }
+    .btn-outline-light {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.35);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.1); }
+    .btn-mint {
+      background: var(--mint);
+      color: var(--dark-green);
+      font-weight: 700;
+    }
+    .btn-mint:hover { background: var(--white); }
+
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 24px;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block;
+      padding: 10px 0;
+      font-weight: 500;
+      color: var(--text-dark);
+      border-bottom: 1px solid var(--bg-subtle);
+    }
+    .mobile-menu .btn { width: 100%; margin-top: 12px; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 85% 15%, rgba(223,240,232,0.16), transparent 45%),
+                  linear-gradient(135deg, var(--dark-green) 0%, #123B2F 100%);
+      color: var(--white);
+      padding: 64px 0 76px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1.18fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(223,240,232,0.14);
+      color: var(--mint);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--mint);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .hero-desc {
+      font-size: 0.96rem;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 24px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .hero-mini {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(223,240,232,0.18);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+    .hero-mini strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--mint);
+      margin-bottom: 3px;
+    }
+    .hero-mini span {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.35;
+      display: block;
+    }
+
+    /* Mockup Dashboard */
+    .dash-shell {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid rgba(223,240,232,0.5);
+    }
+    .dash-topbar {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dash-dots { display: flex; gap: 6px; align-items: center; }
+    .dash-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; background: #CBD5E1; }
+    .demo-badge {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .dash-body {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .dash-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .kpi-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .kpi-card span { font-size: 10.5px; color: var(--text-secondary); display: block; }
+    .kpi-card strong { font-size: 16px; color: var(--dark-green); font-weight: 800; }
+    .kpi-card small { font-size: 10px; color: var(--primary); display: block; }
+    .dash-mid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+    }
+    .dash-panel {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--white);
+    }
+    .dash-panel-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--dark-green);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      margin-bottom: 6px;
+    }
+    .mini-row:last-child { margin-bottom: 0; }
+    .tag-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--dark-green);
+    }
+    .tag-pill.warn { background: #E0F2FE; color: #075985; }
+    .dash-disclaimer {
+      background: var(--soft-mint);
+      color: var(--dark-green);
+      font-size: 11px;
+      padding: 9px 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    section.alt-bg { background: var(--bg-subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    section.dark-band { background: var(--dark-green); color: var(--white); }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 40px;
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .dark-band .section-eyebrow { color: var(--mint); }
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .section-head p { color: var(--text-secondary); font-size: 1rem; }
+    .dark-band .section-head p { color: rgba(255,255,255,0.85); }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+    .card.mint-card { background: var(--soft-mint); }
+
+    /* Challenges & Mapping */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .challenge-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+    .challenge-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Ecosystem Tree */
+    .tree-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tree-node {
+      display: inline-block;
+      background: var(--dark-green);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .tree-sub {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--dark-green);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    .tree-branches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .tree-leaf {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+    }
+
+    /* Bento Modules */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .bento-lg { grid-column: span 6; }
+    .bento-md { grid-column: span 4; }
+    .bento-sm { grid-column: span 3; }
+
+    .mod-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .mod-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--mint);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .status-proto { background: #FEF3C7; color: #92400E; }
+    .status-planned { background: #E0E7FF; color: #3730A3; }
+    .mod-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--soft-mint);
+      color: var(--dark-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .mod-benefit {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--dark-green);
+      font-weight: 600;
+    }
+
+    /* Interactive Dashboard Preview */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+    .preview-stage {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--white);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--soft-mint);
+      color: var(--dark-green);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Workflow SVG / Diagram */
+    .workflow-diagram {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      overflow-x: auto;
+    }
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+    .flow-node {
+      background: var(--soft-mint);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .flow-node:hover, .flow-node.selected {
+      background: var(--dark-green);
+      color: var(--white);
+    }
+    .flow-node small {
+      display: block;
+      font-size: 10.5px;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+    .flow-support {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .support-node {
+      background: var(--bg-subtle);
+      border: 1px dashed var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+
+    /* Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .tl-step {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .tl-step span {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 16px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark-green);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-q { background: var(--bg-subtle); }
+
+    /* Footer */
+    footer {
+      background: #102E24;
+      color: rgba(255,255,255,0.85);
+      padding: 56px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.68);
+    }
+
+    /* Back to top */
+    #backToTop {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      z-index: 900;
+    }
+    #backToTop.show { display: flex; }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .bento-lg, .bento-md, .bento-sm { grid-column: span 6; }
+      .grid-4, .tree-branches, .timeline-grid { grid-template-columns: repeat(2, 1fr); }
+      .flow-row { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions .btn-secondary { display: none; }
+      .hamburger { display: inline-flex; }
+      .hero-highlights, .dash-kpis, .dash-mid, .grid-2, .grid-3, .challenge-grid, .flow-support {
+        grid-template-columns: 1fr;
+      }
+      .bento-lg, .bento-md, .bento-sm { grid-column: span 12; }
+      .flow-row { grid-template-columns: 1fr; }
+      .grid-4, .tree-branches, .timeline-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Funnel Partner Strip -->
+  <div class="funnel-strip" role="navigation" aria-label="Partner Funnel Navigation">
+    <div class="container">
+      <div class="funnel-steps">
+        <span class="funnel-pill">1. Partner Lead Magnet</span>
+        <span>→</span>
+        <a href="#partnership" class="funnel-pill">2. Partner Tripwire (Clinic Activation Program)</a>
+        <span>→</span>
+        <a href="https://fx-minzz.github.io/Dentify/Dentify/partner/partner/Core_Offer/" class="funnel-pill active">3. Partner Core Offer</a>
+      </div>
+      <div class="funnel-note">Status: Penawaran konseptual (2026) • Bukan aplikasi produksi aktif</div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#overview" class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#205B49"/>
+          <path d="M11 12.5C11 10.567 12.567 9 14.5 9H21.5C23.433 9 25 10.567 25 12.5V16.2C25 17.6 24.4 18.8 23.5 19.7L22.2 26.2C21.9 27.6 20.1 27.9 19.5 26.6L18 23.2L16.5 26.6C15.9 27.9 14.1 27.6 13.8 26.2L12.5 19.7C11.6 18.8 11 17.6 11 16.2V12.5Z" fill="#DFF0E8"/>
+        </svg>
+        <span>
+          DENTIFY
+          <span class="brand-sub">Partner Core Offer</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#overview" class="active">Overview</a></li>
+          <li><a href="#platform">Platform</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#workflow">Workflow</a></li>
+          <li><a href="#partnership">Partnership</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#partnership" class="btn btn-secondary">Explore Partnership</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#overview">Overview</a>
+      <a href="#platform">Platform</a>
+      <a href="#modules">Modules</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#partnership">Partnership</a>
+      <a href="#faq">FAQ</a>
+      <a href="#partnership" class="btn btn-primary">Explore Partnership</a>
+    </div>
+  </header>
+
+  <!-- A. HERO -->
+  <section class="hero" id="overview">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">DENTIFY PARTNER CORE OFFER</div>
+        <h1>One Platform.<br/>Connected Clinic Operations.</h1>
+        <p class="hero-sub">Manage your clinic operations, connect your team, organize patient information, and streamline appointment workflows through one integrated dental clinic management platform.</p>
+        <p class="hero-desc">
+          Penawaran utama DENTIFY untuk membantu pemilik dan pengelola klinik gigi menyusun pengelolaan fasilitas, layanan, tim, pasien, jadwal, dan reservasi dalam kerangka kerja digital yang lebih terhubung—melalui model layanan berlangganan setelah kesiapan awal klinik terpenuhi.
+        </p>
+        <div class="hero-cta">
+          <a href="#dashboard-preview" class="btn btn-mint">Explore the Platform</a>
+          <a href="#partnership" class="btn btn-outline-light">Explore Partnership</a>
+          <button type="button" class="btn btn-secondary" id="openPdfModalBtn">Buka PDF Dokumen</button>
+          <a href="./DENTIFY-Partner-Core_Offer-Integrated-_Clinic_Management_Platform.pdf" target="_blank" rel="noopener" class="btn btn-outline-light">Tab Baru PDF</a>
+        </div>
+        <div class="hero-highlights">
+          <div class="hero-mini">
+            <strong>01 Clinic Operations</strong>
+            <span>Profil fasilitas, layanan &amp; informasi terstruktur.</span>
+          </div>
+          <div class="hero-mini">
+            <strong>02 Connected Team</strong>
+            <span>Pengelola, dokter &amp; staf sesuai peran.</span>
+          </div>
+          <div class="hero-mini">
+            <strong>03 Patient Flow</strong>
+            <span>Reservasi &amp; kunjungan lebih terpantau.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Dashboard Mockup -->
+      <div class="dash-shell" aria-label="DENTIFY Conceptual Dashboard Mockup">
+        <div class="dash-topbar">
+          <div class="dash-dots">
+            <i style="background:#205B49"></i>
+            <i style="background:#6EE7B7"></i>
+            <i style="background:#CBD5E1"></i>
+            <span style="font-size:12px;font-weight:700;color:var(--dark-green);margin-left:6px;">DENTIFY Command Center</span>
+          </div>
+          <span class="demo-badge">DEMO DATA</span>
+        </div>
+        <div class="dash-body">
+          <div class="dash-kpis">
+            <div class="kpi-card">
+              <span>Kapasitas Harian</span>
+              <strong>18 / 24</strong>
+              <small>Booking + Walk-in</small>
+            </div>
+            <div class="kpi-card">
+              <span>Dokter Aktif</span>
+              <strong>3 Dokter</strong>
+              <small>Jadwal sinkron</small>
+            </div>
+            <div class="kpi-card">
+              <span>Reservasi</span>
+              <strong>14 Slot</strong>
+              <small>4 menunggu konfirmasi</small>
+            </div>
+            <div class="kpi-card">
+              <span>Ringkasan Pasien</span>
+              <strong>1.240*</strong>
+              <small>Akses berbasis peran</small>
+            </div>
+          </div>
+
+          <div class="dash-mid">
+            <div class="dash-panel">
+              <div class="dash-panel-title">
+                <span>Jadwal Praktik &amp; Reservasi</span>
+                <span class="tag-pill">Ilustrasi</span>
+              </div>
+              <div class="mini-row">
+                <div><strong>drg. Demo A</strong> · 09:00–12:00</div>
+                <span class="tag-pill">Terkonfirmasi</span>
+              </div>
+              <div class="mini-row">
+                <div><strong>drg. Demo B</strong> · 13:00–16:00</div>
+                <span class="tag-pill warn">Walk-in Queue</span>
+              </div>
+              <div class="mini-row">
+                <div><strong>drg. Demo C</strong> · 16:30–19:30</div>
+                <span class="tag-pill">Perubahan Jadwal</span>
+              </div>
+            </div>
+            <div class="dash-panel">
+              <div class="dash-panel-title">
+                <span>Aktivitas Administrasi</span>
+                <span class="tag-pill">DEMO</span>
+              </div>
+              <div class="mini-row">
+                <span>Pembaruan jam layanan</span>
+                <strong>Admin</strong>
+              </div>
+              <div class="mini-row">
+                <span>Verifikasi kedatangan</span>
+                <strong>Resepsionis</strong>
+              </div>
+              <div class="mini-row">
+                <span>Pembayaran offline klinik</span>
+                <strong>Kasir</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-disclaimer">
+          *Data fiktif berlabel <strong>DEMO DATA</strong>. Mockup merupakan visualisasi konseptual—bukan bukti bahwa seluruh modul telah aktif atau terhubung ke backend produksi.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Challenges & Mapping -->
+  <section class="alt-bg">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">01 / Nilai Utama DENTIFY</div>
+        <h2>Dari Tantangan Operasional Menuju Hasil Terstruktur</h2>
+        <p>Klinik gigi menjadi mitra utama; dokter dan staf menggunakan akses sesuai peran, sedangkan pasien berinteraksi melalui informasi layanan dan reservasi.</p>
+      </div>
+
+      <div class="challenge-grid">
+        <div class="challenge-card">
+          <div class="challenge-num">Tantangan 01 · Data Tersebar</div>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Profil, layanan, jam operasional, dan catatan berada di banyak media sehingga pembaruan sulit diselaraskan.</p>
+        </div>
+        <div class="challenge-card">
+          <div class="challenge-num">Tantangan 02 · Jadwal Berubah</div>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Perubahan jadwal dokter dapat terlambat diketahui oleh staf yang mengelola reservasi.</p>
+        </div>
+        <div class="challenge-card">
+          <div class="challenge-num">Tantangan 03 · Booking Terpisah</div>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Permintaan reservasi dan pasien walk-in berisiko dicatat pada jalur yang berbeda.</p>
+        </div>
+        <div class="challenge-card">
+          <div class="challenge-num">Tantangan 04 · Peran Tidak Jelas</div>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Pembagian tugas dan kewenangan akses dokter, staf, serta pengelola belum selalu terdokumentasi.</p>
+        </div>
+        <div class="challenge-card">
+          <div class="challenge-num">Tantangan 05 · Riwayat Sulit Dicari</div>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Informasi pasien atau kunjungan dapat memerlukan pencarian manual dari catatan terpisah.</p>
+        </div>
+        <div class="challenge-card">
+          <div class="challenge-num">Tantangan 06 · Evaluasi Lambat</div>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Pemilik klinik perlu menggabungkan catatan untuk memahami aktivitas operasional.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kebutuhan Klinik</th>
+              <th>Pendekatan DENTIFY</th>
+              <th>Nilai yang Dituju</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Informasi terpusat</td><td>Struktur data fasilitas dan layanan.</td><td>Pembaruan lebih konsisten.</td></tr>
+            <tr><td>Koordinasi tim</td><td>Akun serta peran pengguna.</td><td>Tanggung jawab lebih jelas.</td></tr>
+            <tr><td>Reservasi dan jadwal</td><td>Pencatatan jadwal dan permintaan kunjungan.</td><td>Pemantauan kapasitas terarah.</td></tr>
+            <tr><td>Administrasi pasien</td><td>Data dasar dan catatan sesuai hak akses.</td><td>Informasi lebih mudah ditelusuri.</td></tr>
+            <tr><td>Tinjauan operasional</td><td>Informasi dari aktivitas yang tercatat.</td><td>Evaluasi lebih terstruktur.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- B. PLATFORM OVERVIEW -->
+  <section id="platform">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">Ekosistem Platform</div>
+        <h2>The DENTIFY Ecosystem</h2>
+        <p>DENTIFY diposisikan sebagai platform B2B untuk membantu menyusun proses administrasi dan koordinasi. Keputusan klinis, diagnosis, dan tindakan medis tetap menjadi kewenangan dokter serta tenaga kesehatan yang berwenang.</p>
+      </div>
+
+      <div class="tree-box">
+        <div class="tree-node">DENTIFY PLATFORM</div>
+        <div><span class="tree-sub">↓ CLINIC WORKSPACE (Klinik sebagai Mitra Utama)</span></div>
+        <div class="tree-branches">
+          <div class="tree-leaf"><strong>Clinic Owner / Manager</strong><br/><span style="color:var(--text-secondary)">Kebijakan, profil fasilitas, pengawasan operasional.</span></div>
+          <div class="tree-leaf"><strong>Dentist</strong><br/><span style="color:var(--text-secondary)">Jadwal praktik &amp; dokumentasi sesuai izin.</span></div>
+          <div class="tree-leaf"><strong>Administration Staff</strong><br/><span style="color:var(--text-secondary)">Reservasi, jadwal &amp; administrasi harian.</span></div>
+          <div class="tree-leaf"><strong>Patient (Reservation User)</strong><br/><span style="color:var(--text-secondary)">Informasi layanan &amp; alur reservasi.</span></div>
+        </div>
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card mint-card">
+            <h3 style="font-size:15px;margin-bottom:6px;">Pemisahan Data Antar-Klinik</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);">Setiap klinik memiliki ruang kerja dan batas akses terpisah. Prinsip ini bersifat konseptual dan menunggu verifikasi spesifikasi keamanan teknis final.</p>
+          </div>
+          <div class="card mint-card">
+            <h3 style="font-size:15px;margin-bottom:6px;">Relasi Dokter Multi-Klinik</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);">Secara konseptual, akun dokter dirancang dapat terhubung dengan lebih dari satu klinik melalui undangan atau persetujuan sesuai implementasi final.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C. MODULE SHOWCASE (BENTO GRID) -->
+  <section class="alt-bg" id="modules">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">02 / Arsitektur Produk</div>
+        <h2>Eight Connected Modules</h2>
+        <p>Delapan modul utama dirancang saling terhubung. Status prototipe/rencana berarti modul tidak otomatis tersedia penuh atau siap digunakan secara komersial.</p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="card bento-lg">
+          <div class="mod-header"><span class="mod-num">MODUL 01</span><span class="status-badge status-proto">Prototype / Planned</span></div>
+          <div class="mod-icon">🏢</div>
+          <h3>Clinic Management</h3>
+          <p style="font-size:14px;color:var(--text-secondary);">Mengelola profil klinik, informasi layanan, dan konfigurasi operasional.</p>
+          <div class="mod-benefit">Manfaat: Fondasi data fasilitas &amp; katalog layanan yang lebih konsisten.</div>
+        </div>
+
+        <div class="card bento-lg">
+          <div class="mod-header"><span class="mod-num">MODUL 02</span><span class="status-badge status-proto">Prototype / Planned</span></div>
+          <div class="mod-icon">🩺</div>
+          <h3>Doctor Management</h3>
+          <p style="font-size:14px;color:var(--text-secondary);">Mengelola akun, profil profesional, dan relasi dokter dengan klinik.</p>
+          <div class="mod-benefit">Manfaat: Pemetaan relasi kerja &amp; koordinasi tim medis lebih jelas.</div>
+        </div>
+
+        <div class="card bento-md">
+          <div class="mod-header"><span class="mod-num">MODUL 03</span><span class="status-badge status-proto">Prototype / Planned</span></div>
+          <div class="mod-icon">📋</div>
+          <h3>Patient Management</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Mengorganisir informasi identitas dasar dan riwayat kunjungan pasien sesuai kewenangan.</p>
+          <div class="mod-benefit">Manfaat: Penelusuran riwayat administrasi lebih cepat.</div>
+        </div>
+
+        <div class="card bento-md">
+          <div class="mod-header"><span class="mod-num">MODUL 04</span><span class="status-badge status-proto">Prototype / Planned</span></div>
+          <div class="mod-icon">📅</div>
+          <h3>Appointment / Reservation</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Membantu menata pencatatan reservasi dan mengurangi risiko benturan jadwal.</p>
+          <div class="mod-benefit">Manfaat: Alur permintaan &amp; konfirmasi lebih terarah.</div>
+        </div>
+
+        <div class="card bento-md">
+          <div class="mod-header"><span class="mod-num">MODUL 05</span><span class="status-badge status-proto">Prototype / Planned</span></div>
+          <div class="mod-icon">🕒</div>
+          <h3>Doctor Schedule</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Mendukung pengaturan hari, jam praktik, dan ketersediaan dokter.</p>
+          <div class="mod-benefit">Manfaat: Sinkronisasi ketersediaan dengan kapasitas harian.</div>
+        </div>
+
+        <div class="card bento-sm">
+          <div class="mod-header"><span class="mod-num">MODUL 06</span><span class="status-badge status-planned">Planned</span></div>
+          <div class="mod-icon">⏱️</div>
+          <h3>Queue Management</h3>
+          <p style="font-size:13px;color:var(--text-secondary);">Dirancang untuk membantu pemantauan urutan dan status kedatangan pasien.</p>
+          <div class="mod-benefit">Status: Direncanakan.</div>
+        </div>
+
+        <div class="card bento-lg">
+          <div class="mod-header"><span class="mod-num">MODUL 07</span><span class="status-badge status-proto">Prototype / Planned</span></div>
+          <div class="mod-icon">📁</div>
+          <h3>Digital Medical Records</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Mendukung dokumentasi riwayat pemeriksaan sesuai pengaturan hak akses.</p>
+          <div class="mod-benefit">Manfaat: Perlindungan &amp; pembatasan akses catatan klinis.</div>
+        </div>
+
+        <div class="card bento-sm" style="grid-column: span 3;">
+          <div class="mod-header"><span class="mod-num">MODUL 08</span><span class="status-badge status-planned">Planned</span></div>
+          <div class="mod-icon">🗂️</div>
+          <h3>Clinic Administration</h3>
+          <p style="font-size:13px;color:var(--text-secondary);">Mendukung koordinasi tugas staf, aktivitas operasional, dan pencatatan administrasi.</p>
+          <div class="mod-benefit">Status: Direncanakan.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D. INTEGRATED DASHBOARD PREVIEW -->
+  <section id="dashboard-preview">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">Interactive Preview</div>
+        <h2>Integrated Dashboard Preview</h2>
+        <p>Jelajahi pratinjau konseptual antarmodul dengan data ilustratif (<strong>DEMO DATA</strong>). Tidak ada login, database, atau koneksi backend aktif.</p>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="overview">1. Overview</button>
+        <button class="tab-btn" data-tab="appointment">2. Appointment</button>
+        <button class="tab-btn" data-tab="schedule">3. Doctor Schedule</button>
+        <button class="tab-btn" data-tab="patient">4. Patient Overview</button>
+        <button class="tab-btn" data-tab="clinic">5. Clinic Management</button>
+      </div>
+
+      <div class="preview-stage" id="tabStage"></div>
+    </div>
+  </section>
+
+  <!-- E. CONNECTED CLINIC WORKFLOW -->
+  <section class="alt-bg" id="workflow">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">Conceptual Architecture</div>
+        <h2>Connected Clinic Workflow</h2>
+        <p>Klik salah satu node modul untuk melihat peran konektivitasnya. Hubungan antarmodul bersifat saling mendukung, bukan sekadar garis lurus tunggal.</p>
+      </div>
+
+      <div class="workflow-diagram">
+        <div class="flow-row">
+          <div class="flow-node selected" data-flow="Clinic Management: Menata profil fasilitas, layanan, jam operasional & kapasitas dasar."><strong>Clinic Management</strong><small>→ Doctor Mgmt</small></div>
+          <div class="flow-node" data-flow="Doctor Management: Mengelola akun dokter, profil profesional & relasi kerja klinik."><strong>Doctor Management</strong><small>→ Doctor Schedule</small></div>
+          <div class="flow-node" data-flow="Doctor Schedule: Mengatur hari, jam praktik & ketersediaan dokter."><strong>Doctor Schedule</strong><small>→ Appointment</small></div>
+          <div class="flow-node" data-flow="Appointment / Reservation: Mencatat reservasi & menyelaraskan kapasitas harian."><strong>Appointment</strong><small>→ Patient Mgmt</small></div>
+          <div class="flow-node" data-flow="Patient Management: Mengorganisir identitas dasar & riwayat kunjungan."><strong>Patient Mgmt</strong><small>→ Medical Records</small></div>
+          <div class="flow-node" data-flow="Digital Medical Records: Dokumentasi pemeriksaan sesuai hak akses & otorisasi."><strong>Medical Records</strong><small>Akses Terbatas</small></div>
+        </div>
+        <div class="flow-support">
+          <div class="support-node"><strong>Modul Pendukung — Queue Management (Planned):</strong> Terhubung dengan alur kedatangan &amp; pemantauan antrean harian.</div>
+          <div class="support-node"><strong>Modul Pendukung — Clinic Administration (Planned):</strong> Menyelaraskan koordinasi tugas staf, verifikasi &amp; pencatatan administrasi.</div>
+        </div>
+        <div id="flowDetail" style="margin-top:14px;padding:12px 16px;background:var(--soft-mint);border-radius:10px;font-size:13.5px;color:var(--dark-green);font-weight:600;">
+          Clinic Management: Menata profil fasilitas, layanan, jam operasional &amp; kapasitas dasar.
+        </div>
+      </div>
+
+      <div style="margin-top:28px;" class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:8px;">Prinsip Satu Kapasitas Harian</h3>
+          <p style="font-size:14px;color:var(--text-secondary);">Booking dan walk-in harus diperhitungkan dalam kapasitas harian yang sama. Penyatuan kuota adalah prinsip operasional yang dituju; penguncian slot atau pencegahan double booking otomatis tidak dijanjikan sebelum diuji aktif.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:8px;">Contoh Alur Satu Hari di Klinik (01–06)</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">01 Persiapan operasional → 02 Reservasi &amp; walk-in → 03 Verifikasi kedatangan → 04 Pemeriksaan dokter → 05 Pembayaran offline di klinik → 06 Pencatatan &amp; tindak lanjut.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F. MULTI-CLINIC ARCHITECTURE -->
+  <section id="multiclinic">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">Multi-Clinic Concept</div>
+        <h2>Multi-Clinic Architecture</h2>
+        <p>Struktur konseptual untuk mengelola lebih dari satu cabang klinik dengan batas data dan izin yang terpisah.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag-pill">CLINIC A</span>
+          <h3 style="margin:10px 0 8px;">Ruang Kerja &amp; Data Klinik A</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Doctors · Staff · Patients · Operational Data. Akses dibatasi pada relasi dan izin Klinik A.</p>
+        </div>
+        <div class="card">
+          <span class="tag-pill">CLINIC B</span>
+          <h3 style="margin:10px 0 8px;">Ruang Kerja &amp; Data Klinik B</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Doctors · Staff · Patients · Operational Data. Klinik A tidak boleh mengakses data operasional Klinik B.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- G. VALUE BY USER ROLE -->
+  <section class="alt-bg">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">03 / Struktur Pengguna &amp; Kewenangan</div>
+        <h2>Value by User Role</h2>
+        <p>Manfaat konseptual berdasarkan peran (bukan klaim hasil terukur sebelum data implementasi tersedia).</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3>A. Clinic Owner / Manager</h3>
+          <ul style="margin-top:10px;padding-left:18px;font-size:13.5px;color:var(--text-secondary);">
+            <li>Gambaran operasional lebih terstruktur.</li>
+            <li>Informasi klinik lebih terorganisir.</li>
+            <li>Koordinasi dokter dan staf lebih mudah dipetakan.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>B. Dentist</h3>
+          <ul style="margin-top:10px;padding-left:18px;font-size:13.5px;color:var(--text-secondary);">
+            <li>Pengelolaan jadwal praktik.</li>
+            <li>Akses informasi yang relevan.</li>
+            <li>Koordinasi dengan klinik.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>C. Administration Staff</h3>
+          <ul style="margin-top:10px;padding-left:18px;font-size:13.5px;color:var(--text-secondary);">
+            <li>Pengelolaan reservasi.</li>
+            <li>Informasi pasien yang relevan.</li>
+            <li>Administrasi yang lebih terarah.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>D. Patient</h3>
+          <ul style="margin-top:10px;padding-left:18px;font-size:13.5px;color:var(--text-secondary);">
+            <li>Informasi klinik dan dokter.</li>
+            <li>Informasi layanan dan jadwal.</li>
+            <li>Alur reservasi yang lebih mudah dipahami.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- H. OPERATIONAL MANAGEMENT SCOPE -->
+  <section>
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">04 / Data Pasien &amp; Administrasi</div>
+        <h2>Operational Management Scope</h2>
+        <p>Ruang lingkup pengelolaan operasional yang menjadi perhatian DENTIFY beserta batas tanggung jawab.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Cakupan Operasional</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Data klinik, layanan, dokter dan staf, informasi pasien (identitas dasar, reservasi, riwayat kunjungan, rekam medis), jadwal praktik, dokumentasi pemeriksaan, dan administrasi klinik.</p>
+        </div>
+        <div class="card">
+          <h3>Obat &amp; Persediaan</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Kebutuhan pencatatan item, stok, kedaluwarsa, dan otorisasi perlu dipastikan ruang lingkupnya—bukan modul aktif yang sudah tersedia tanpa bukti spesifikasi.</p>
+        </div>
+        <div class="card">
+          <h3>Pembayaran Offline</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Pembayaran pasien dilakukan langsung/offline di klinik sesuai kebijakan klinik. Tidak ada payment gateway atau pembayaran online aktif.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- I. IMPLEMENTATION & ACTIVATION -->
+  <section class="alt-bg" id="partnership">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">06 / Implementasi Kemitraan</div>
+        <h2>Implementation &amp; Activation</h2>
+        <p>Clinic Activation Program (Partner Tripwire) menyiapkan klinik untuk mulai menggunakan sistem; Core Offer adalah penggunaan berkelanjutan melalui langganan.</p>
+      </div>
+
+      <div class="timeline-grid" style="margin-bottom:24px;">
+        <div class="tl-step"><span>01 · INTEREST</span><strong>Pengajuan</strong><p style="font-size:12.5px;color:var(--text-secondary);">Pemohon mengirim informasi fasilitas &amp; identitas.</p></div>
+        <div class="tl-step"><span>02 · VERIFY</span><strong>Verifikasi &amp; Otorisasi</strong><p style="font-size:12.5px;color:var(--text-secondary);">Persetujuan pengajuan mendahului pembayaran aktivasi.</p></div>
+        <div class="tl-step"><span>03 · ACTIVATE</span><strong>Aktivasi &amp; Onboarding</strong><p style="font-size:12.5px;color:var(--text-secondary);">Biaya satu kali, konfigurasi awal, pelatihan &amp; simulasi.</p></div>
+        <div class="tl-step"><span>04 · SUBSCRIBE</span><strong>Core Offer Usage</strong><p style="font-size:12.5px;color:var(--text-secondary);">Penggunaan platform berkala sesuai paket &amp; perjanjian.</p></div>
+      </div>
+
+      <div class="card mint-card">
+        <h3 style="margin-bottom:6px;">Catatan Kredit Aktivasi &amp; Batas</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);">Biaya aktivasi dibayarkan satu kali setelah persetujuan. Sebagian biaya aktivasi direncanakan menjadi kredit berlangganan non-tunai (tidak dapat dicairkan). Nilai, jumlah kredit, dan masa berlaku belum ditetapkan. Tautan resmi Partner Tripwire menunggu verifikasi URL aktual di repository; saat ini tautan konfigurasi disiapkan agar mudah diperbarui.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- J. SUBSCRIPTION & COMMERCIAL MODEL -->
+  <section>
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">07 / Komponen dan Komersial</div>
+        <h2>A Partnership Designed for Clinic Growth</h2>
+        <p>Kerangka komponen B2B SaaS konseptual tanpa penetapan nominal harga atau paket fiktif.</p>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="card"><h3>Subscription Fee</h3><p style="font-size:13.5px;color:var(--text-secondary);">Pembayaran berkala sesuai paket dan ruang lingkup final.</p></div>
+        <div class="card"><h3>Setup &amp; Configuration</h3><p style="font-size:13.5px;color:var(--text-secondary);">Layanan persiapan awal apabila dipisahkan dari langganan.</p></div>
+        <div class="card"><h3>Premium / Add-on</h3><p style="font-size:13.5px;color:var(--text-secondary);">Fitur atau layanan tambahan opsional dengan persetujuan.</p></div>
+        <div class="card"><h3>Training &amp; Support</h3><p style="font-size:13.5px;color:var(--text-secondary);">Pendampingan dan kanal bantuan sesuai SLA yang disahkan.</p></div>
+      </div>
+
+      <div class="card" style="background:var(--bg-subtle);">
+        <p style="font-size:13.5px;color:var(--text-dark);font-weight:600;">
+          “Rincian harga, paket langganan, durasi kontrak, serta cakupan setiap layanan akan ditetapkan dan disampaikan melalui informasi komersial resmi DENTIFY.”
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- K. WHY DENTIFY -->
+  <section class="alt-bg">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">Ringkasan Nilai</div>
+        <h2>Why DENTIFY</h2>
+        <p>Alasan objektif klinik mempertimbangkan DENTIFY sebagai kerangka kerja pengelolaan operasional.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><strong>Satu Platform Terhubung</strong><p style="font-size:13.5px;color:var(--text-secondary);margin-top:6px;">Menyatukan kebutuhan operasional yang saling berkaitan dalam satu ruang kerja.</p></div>
+        <div class="card"><strong>Berbasis Peran &amp; Multi-Clinic</strong><p style="font-size:13.5px;color:var(--text-secondary);margin-top:6px;">Pendekatan pengelolaan berbasis peran serta arsitektur konseptual multi-klinik.</p></div>
+        <div class="card"><strong>Aktivasi Terukur</strong><p style="font-size:13.5px;color:var(--text-secondary);margin-top:6px;">Persiapan melalui program aktivasi dan pengembangan bertahap sesuai kebutuhan.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- L. FAQ -->
+  <section id="faq">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">08 / FAQ dan Langkah Berikutnya</div>
+        <h2>Frequently Asked Questions</h2>
+        <p>Jawaban mengacu pada dokumen sumber Partner Core Offer; informasi yang belum ditetapkan menunggu penetapan resmi.</p>
+      </div>
+      <div id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- M. FINAL CTA -->
+  <section class="dark-band">
+    <div class="container" style="text-align:center;">
+      <div class="eyebrow">Build Your Connected Clinic</div>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:14px;">Ready to Build More Connected Clinic Operations?</h2>
+      <p style="max-width:680px;margin:0 auto 24px;color:rgba(255,255,255,0.86);">
+        Discover how DENTIFY is designed to help dental clinics organize operational workflows through an integrated digital platform.
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="#partnership" class="btn btn-mint">Explore Clinic Activation</a>
+        <a href="#faq" class="btn btn-outline-light">Contact DENTIFY / Partnership Information</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PDF Document Access Bar -->
+  <section class="alt-bg" id="pdf-document" style="padding:48px 0;">
+    <div class="container">
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+        <div>
+          <span class="tag-pill">DOKUMEN RESMI (PDF)</span>
+          <h3 style="margin:8px 0 4px;">DENTIFY Partner Core Offer — Integrated Clinic Management Platform</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">
+            Path relatif: <code>./DENTIFY-Partner-Core_Offer-Integrated-_Clinic_Management_Platform.pdf</code> (di dalam direktori <code>dentify/partner/Core_Offer/</code>)
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="openPdfModalBtn2">Preview PDF di Halaman</button>
+          <a href="./DENTIFY-Partner-Core_Offer-Integrated-_Clinic_Management_Platform.pdf" target="_blank" rel="noopener" class="btn btn-secondary">Buka PDF</a>
+          <a href="./DENTIFY-Partner-Core_Offer-Integrated-_Clinic_Management_Platform.pdf" download="DENTIFY-Partner-Core_Offer-Integrated-_Clinic_Management_Platform.pdf" class="btn btn-secondary">Unduh PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PDF Modal Viewer -->
+  <div id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(16,46,36,0.72);backdrop-filter:blur(4px);padding:20px;align-items:center;justify-content:center;">
+    <div style="width:100%;max-width:1040px;height:88vh;background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);">
+      <div style="padding:14px 18px;background:var(--bg-subtle);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <strong id="pdfModalTitle" style="color:var(--dark-green);font-size:15px;">Pratinjau PDF — Partner Core Offer</strong>
+          <div style="font-size:12px;color:var(--text-secondary);">Sumber: <code>./DENTIFY-Partner-Core_Offer-Integrated-_Clinic_Management_Platform.pdf</code></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a href="./DENTIFY-Partner-Core_Offer-Integrated-_Clinic_Management_Platform.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="padding:8px 12px;font-size:12.5px;">Buka di Tab Baru</a>
+          <a href="./DENTIFY-Partner-Core_Offer-Integrated-_Clinic_Management_Platform.pdf" download="DENTIFY-Partner-Core_Offer-Integrated-_Clinic_Management_Platform.pdf" class="btn btn-primary" style="padding:8px 12px;font-size:12.5px;">Unduh</a>
+          <button type="button" id="closePdfModalBtn" class="btn btn-secondary" style="padding:8px 12px;font-size:12.5px;">✕ Tutup</button>
+        </div>
+      </div>
+      <div id="pdfNoticeBanner" style="padding:10px 18px;background:#FEF3C7;color:#92400E;font-size:12px;border-bottom:1px solid #FDE68A;">
+        Catatan Preview: Jika dibuka di sandbox preview tanpa file PDF sejajar, iframe mungkin menampilkan halaman 404/kosong. Setelah diunggah ke GitHub Pages (<code>Dentify/partner/Core_Offer/</code>), PDF akan tampil otomatis.
+      </div>
+      <div style="flex:1;background:#ECEFEC;position:relative;">
+        <iframe id="pdfIframe" src="" title="DENTIFY Partner Core Offer PDF" style="width:100%;height:100%;border:0;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-size:18px;color:var(--white);display:block;margin-bottom:8px;">DENTIFY.</strong>
+          <p style="font-size:13.5px;">Simplifying Dental Clinic Management. Penawaran konseptual Partner Core Offer (2026).</p>
+        </div>
+        <div>
+          <strong style="font-size:13px;color:var(--mint);display:block;margin-bottom:8px;">Navigasi</strong>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;">
+            <a href="#overview">Overview</a>
+            <a href="#platform">Platform</a>
+            <a href="#modules">Modules</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#partnership">Partnership</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </div>
+        <div>
+          <strong style="font-size:13px;color:var(--mint);display:block;margin-bottom:8px;">Informasi Produk</strong>
+          <div style="font-size:13px;display:flex;flex-direction:column;gap:6px;">
+            <span>Partner Lead Magnet</span>
+            <span>Partner Tripwire (Activation)</span>
+            <span>Partner Core Offer</span>
+            <a href="./DENTIFY-Partner-Core_Offer-Integrated-_Clinic_Management_Platform.pdf" target="_blank" rel="noopener" style="color:var(--mint);">Dokumen PDF Core Offer</a>
+          </div>
+        </div>
+        <div>
+          <strong style="font-size:13px;color:var(--mint);display:block;margin-bottom:8px;">Tautan Partner Core Offer</strong>
+          <a href="https://fx-minzz.github.io/Dentify/Dentify/partner/partner/Core_Offer/" style="font-size:12.5px;color:var(--mint);word-break:break-all;">
+            https://fx-minzz.github.io/Dentify/Dentify/partner/partner/Core_Offer/
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 DENTIFY — Integrated Clinic Management Platform. Bukan kontrak atau jaminan ketersediaan fitur.</span>
+        <span>Kontak resmi &amp; URL Tripwire: menunggu verifikasi repository.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" aria-label="Back to Top">↑</button>
+
+  <script>
+    const CONFIG = {
+      partnerCoreOfferUrl: "https://fx-minzz.github.io/Dentify/Dentify/partner/partner/Core_Offer/",
+      partnerTripwireUrl: null,
+      coreOfferPdfFile: "DENTIFY-Partner-Core_Offer-Integrated-_Clinic_Management_Platform.pdf",
+      coreOfferPdfRelPath: "./DENTIFY-Partner-Core_Offer-Integrated-_Clinic_Management_Platform.pdf"
+    };
+
+    // Hamburger
+    const ham = document.getElementById("hamburgerBtn");
+    const mob = document.getElementById("mobileMenu");
+    ham.addEventListener("click", () => {
+      const open = mob.classList.toggle("open");
+      ham.setAttribute("aria-expanded", String(open));
+    });
+    mob.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      mob.classList.remove("open");
+      ham.setAttribute("aria-expanded", "false");
+    }));
+
+    // Active nav on scroll
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-links a");
+    window.addEventListener("scroll", () => {
+      let current = "overview";
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 130) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+      });
+      document.getElementById("backToTop").classList.toggle("show", window.scrollY > 420);
+    });
+
+    document.getElementById("backToTop").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Reveal animations
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // Dashboard Preview Tabs (DEMO DATA)
+    const tabData = {
+      overview: {
+        title: "Overview — Ringkasan Operasional Klinik (DEMO DATA)",
+        rows: [
+          ["Kapasitas Harian Terpakai", "18 / 24 slot (Booking + Walk-in)", "Prinsip 1 Kapasitas"],
+          ["Status Modul Utama", "6 Prototype/Planned · 2 Planned", "Belum Aktif Penuh"],
+          ["Pembayaran Pasien", "Offline di klinik (tanpa payment gateway)", "Kebijakan Klinik"]
+        ]
+      },
+      appointment: {
+        title: "Appointment — Representasi Daftar Reservasi (DEMO DATA)",
+        rows: [
+          ["RSV-DEMO-01", "Konsultasi Umum · 09:30 WIB", "Terkonfirmasi"],
+          ["RSV-DEMO-02", "Walk-in Kontrol · 11:00 WIB", "Masuk Kuota Harian"],
+          ["RSV-DEMO-03", "Penjadwalan Ulang · 15:00 WIB", "Menunggu Persetujuan"]
+        ]
+      },
+      schedule: {
+        title: "Doctor Schedule — Representasi Jadwal Praktik (DEMO DATA)",
+        rows: [
+          ["drg. Ilustrasi 1", "Senin–Rabu · 09:00–15:00", "Tersedia"],
+          ["drg. Ilustrasi 2", "Selasa–Jumat · 13:00–19:30", "Perubahan Jadwal"],
+          ["drg. Ilustrasi 3", "Sabtu · 09:00–14:00", "Kapasitas Terbatas"]
+        ]
+      },
+      patient: {
+        title: "Patient Overview — Ringkasan Data Pasien Fiktif (DEMO DATA)",
+        rows: [
+          ["Identitas Dasar", "Nama & kontak ilustratif (tanpa PII asli)", "Minimisasi Data"],
+          ["Riwayat Kunjungan", "Ringkasan administrasi kunjungan", "Akses Sesuai Peran"],
+          ["Rekam Medis", "Dokumentasi klinis berperlindungan khusus", "Prototype / Planned"]
+        ]
+      },
+      clinic: {
+        title: "Clinic Management — Representasi Informasi Klinik (DEMO DATA)",
+        rows: [
+          ["Profil Fasilitas", "Klinik Mitra Contoh A (Multi-Clinic)", "Terpisah per Fasilitas"],
+          ["Katalog Layanan", "Daftar layanan, durasi & informasi publik", "Perlu Verifikasi"],
+          ["Struktur Tim", "Owner, Admin, Dokter Gigi", "Akun Individual"]
+        ]
+      }
+    };
+
+    const tabStage = document.getElementById("tabStage");
+    function renderTab(key) {
+      const d = tabData[key];
+      tabStage.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+          <strong style="color:var(--dark-green);font-size:15px;">${d.title}</strong>
+          <span class="demo-badge">DEMO DATA · ILUSTRATIF</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Representasi</th><th>Catatan</th></tr></thead>
+            <tbody>
+              ${d.rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td><span class="tag-pill">${r[2]}</span></td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+    renderTab("overview");
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTab(btn.dataset.tab);
+      });
+    });
+
+    // Workflow node click
+    const flowDetail = document.getElementById("flowDetail");
+    document.querySelectorAll(".flow-node").forEach(node => {
+      node.addEventListener("click", () => {
+        document.querySelectorAll(".flow-node").forEach(n => n.classList.remove("selected"));
+        node.classList.add("selected");
+        flowDetail.textContent = node.dataset.flow;
+      });
+    });
+
+    // FAQ (12 required questions)
+    const faqs = [
+      ["1. Apa itu DENTIFY?", "DENTIFY dirancang sebagai platform B2B pengelolaan operasional klinik gigi secara terhubung, membantu menyusun administrasi dan koordinasi tanpa menggantikan kewenangan medis."],
+      ["2. Siapa yang dapat menjadi mitra DENTIFY?", "Klinik gigi sebagai mitra utama (pemilik klinik, pengelola fasilitas, dokter penanggung jawab, atau perwakilan resmi dengan otorisasi)."],
+      ["3. Apa perbedaan Core Offer dan Clinic Activation Program?", "Clinic Activation Program adalah program aktivasi awal satu kali; Core Offer adalah penggunaan platform berkelanjutan melalui skema langganan setelah aktivasi."],
+      ["4. Apakah DENTIFY mendukung banyak klinik?", "Konsep Multi-Clinic dirancang untuk memisahkan data antar-klinik dan mendukung relasi dokter dengan beberapa klinik sesuai implementasi final."],
+      ["5. Bagaimana pengaturan akun dokter dan staf?", "Mengacu pada prinsip akun individual, akses minimum, otorisasi perubahan peran, dan peninjauan berkala (spesifikasi teknis final menunggu penetapan)."],
+      ["6. Apakah semua modul sudah tersedia?", "Belum. Sebagian besar modul berstatus Prototype / Planned dan Queue Management serta Clinic Administration berstatus Planned."],
+      ["7. Apakah DENTIFY menyediakan pengelolaan obat?", "Kebutuhan obat dan persediaan merupakan area yang perlu dikonfirmasi ruang lingkupnya, bukan modul aktif yang sudah tersedia."],
+      ["8. Bagaimana sistem reservasi bekerja?", "Menyelaraskan reservasi dan walk-in dalam prinsip satu kapasitas harian; penguncian otomatis belum dijanjikan sebelum diuji aktif."],
+      ["9. Bagaimana pembayaran pasien dilakukan?", "Pembayaran pasien dilakukan langsung/offline di klinik sesuai kebijakan klinik; payment gateway tidak dijanjikan."],
+      ["10. Bagaimana biaya langganan ditentukan?", "Harga langganan, periode tagihan, dan batas paket belum ditetapkan pada materi sumber; menunggu informasi komersial resmi."],
+      ["11. Apakah biaya aktivasi sama dengan biaya berlangganan?", "Tidak. Biaya aktivasi adalah pembayaran satu kali untuk persiapan awal; sebagian direncanakan menjadi kredit langganan non-tunai (nilai & masa berlaku belum ditetapkan)."],
+      ["12. Bagaimana cara memulai kemitraan?", "Diskusikan kebutuhan modul, ajukan Clinic Activation Program setelah ruang lingkup dikonfirmasi, selesaikan verifikasi & persetujuan, lalu ikuti onboarding dan simulasi."]
+    ];
+
+    const faqList = document.getElementById("faqList");
+    faqList.innerHTML = faqs.map(([q, a], idx) => `
+      <div class="faq-item ${idx === 0 ? "open" : ""}">
+        <button class="faq-q" aria-expanded="${idx === 0}"><span>${q}</span><span>${idx === 0 ? "−" : "+"}</span></button>
+        <div class="faq-a">${a}</div>
+      </div>
+    `).join("");
+
+    faqList.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        btn.lastElementChild.textContent = isOpen ? "−" : "+";
+      });
+    });
+
+    // PDF Viewer Modal
+    const pdfModal = document.getElementById("pdfModal");
+    const pdfIframe = document.getElementById("pdfIframe");
+    const openPdfBtns = [document.getElementById("openPdfModalBtn"), document.getElementById("openPdfModalBtn2")].filter(Boolean);
+    const closePdfBtn = document.getElementById("closePdfModalBtn");
+
+    function openPdfModal() {
+      pdfIframe.src = CONFIG.coreOfferPdfRelPath;
+      pdfModal.style.display = "flex";
+      document.body.style.overflow = "hidden";
+    }
+    function closePdfModal() {
+      pdfModal.style.display = "none";
+      pdfIframe.src = "";
+      document.body.style.overflow = "";
+    }
+    openPdfBtns.forEach(btn => btn.addEventListener("click", openPdfModal));
+    if (closePdfBtn) closePdfBtn.addEventListener("click", closePdfModal);
+    if (pdfModal) {
+      pdfModal.addEventListener("click", (e) => { if (e.target === pdfModal) closePdfModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pdfModal.style.display === "flex") closePdfModal(); });
+    }
+  </script>
+</body>
+</html>
