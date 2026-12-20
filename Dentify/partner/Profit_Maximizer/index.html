@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DENTIFY Partner Profit Maximizer — Growth &amp; Optimization Suite</title>
+  <meta name="description" content="Conceptual B2B SaaS landing page for DENTIFY Partner Profit Maximizer (Growth & Optimization Suite)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* DENTIFY Partner Profit Maximizer — Growth & Optimization Suite */
+    :root {
+      --deep-green: #205B49;
+      --dark-green: #174D3D;
+      --mint-green: #DFF0E8;
+      --soft-mint: #EAF4ED;
+      --white: #FFFFFF;
+      --text-dark: #16241F;
+      --text-muted: #52655E;
+      --border-subtle: #D5E4DC;
+      --surface-subtle: #F6FAF8;
+      --shadow-sm: 0 2px 10px rgba(23, 77, 61, 0.05);
+      --shadow-md: 0 12px 30px rgba(23, 77, 61, 0.09);
+      --shadow-lg: 0 24px 60px rgba(14, 44, 34, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --max-w: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--dark-green);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--deep-green);
+      border-bottom-color: var(--deep-green);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--deep-green);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--dark-green);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-mint {
+      background: var(--mint-green);
+      color: var(--dark-green);
+      font-weight: 700;
+    }
+
+    .btn-mint:hover {
+      background: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--soft-mint);
+      color: var(--dark-green);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: var(--mint-green);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-subtle);
+      color: var(--dark-green);
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      background: var(--white);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px 22px;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 10px 0;
+      font-weight: 500;
+      color: var(--text-dark);
+      border-bottom: 1px solid var(--surface-subtle);
+    }
+
+    .mobile-menu .btn {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    /* Hero Split Screen */
+    .hero {
+      background: radial-gradient(circle at 86% 18%, rgba(223, 240, 232, 0.18), transparent 44%),
+                  linear-gradient(135deg, var(--dark-green) 0%, #10372C 100%);
+      color: var(--white);
+      padding: 68px 0 82px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.16fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(223, 240, 232, 0.14);
+      color: var(--mint-green);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.1vw, 3.3rem);
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--mint-green);
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+      word-break: break-word;
+    }
+
+    /* Conceptual Dashboard Mockup */
+    .dash-card {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(223, 240, 232, 0.55);
+      overflow: hidden;
+    }
+
+    .dash-top {
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dash-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--dark-green);
+    }
+
+    .demo-pill {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .dash-body {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .dash-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px;
+    }
+
+    .kpi-box span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--dark-green);
+      margin: 2px 0;
+    }
+
+    .kpi-box small {
+      font-size: 10px;
+      color: var(--deep-green);
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+    }
+
+    .dash-panel {
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--white);
+    }
+
+    .dash-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--dark-green);
+      margin-bottom: 10px;
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 78px;
+      padding-top: 8px;
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, var(--deep-green) 0%, #528C79 100%);
+    }
+
+    .bar-col span {
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    .dash-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      margin-bottom: 6px;
+    }
+
+    .dash-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .dash-footer {
+      background: var(--soft-mint);
+      border-top: 1px solid var(--border-subtle);
+      padding: 9px 16px;
+      font-size: 11px;
+      color: var(--dark-green);
+    }
+
+    /* Sections */
+    section {
+      padding: 82px 0;
+    }
+
+    section.alt-surface {
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    section.dark-surface {
+      background: var(--dark-green);
+      color: var(--white);
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 40px;
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--deep-green);
+      margin-bottom: 8px;
+    }
+
+    .dark-surface .section-eyebrow {
+      color: var(--mint-green);
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .dark-surface .section-head p {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--deep-green);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--soft-mint);
+      color: var(--dark-green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    /* Bento Solution Catalog */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-6 { grid-column: span 6; }
+    .bento-4 { grid-column: span 4; }
+
+    .sol-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sol-code {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--deep-green);
+      background: var(--mint-green);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #7C2D12;
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .sol-tagline {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--deep-green);
+      margin-bottom: 8px;
+    }
+
+    .sol-list {
+      list-style: none;
+      margin: 12px 0 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .sol-list li::before {
+      content: "• ";
+      color: var(--deep-green);
+      font-weight: 700;
+    }
+
+    .sol-visual-mini {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--dark-green);
+      margin-bottom: 16px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sol-visual-mini span {
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Horizontal Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .timeline-step {
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--deep-green);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-step .step-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--deep-green);
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .timeline-step h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--dark-green);
+    }
+
+    .timeline-step p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Bundles */
+    .bundle-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--dark-green);
+      background: var(--soft-mint);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    /* Partnership Process */
+    .process-box {
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .process-steps {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .process-steps li {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--deep-green);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* PDF Guide Access */
+    .guide-card {
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .pdf-badge {
+      width: 72px;
+      height: 86px;
+      border-radius: 14px;
+      background: var(--soft-mint);
+      border: 1.5px solid var(--deep-green);
+      color: var(--dark-green);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .pdf-badge small {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .guide-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 210px;
+    }
+
+    .pdf-fallback {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .pdf-fallback.show {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-viewer-shell {
+      margin-top: 20px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--white);
+      display: none;
+    }
+
+    .pdf-viewer-shell.open {
+      display: block;
+    }
+
+    .pdf-viewer-bar {
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark-green);
+    }
+
+    .pdf-viewer-frame {
+      width: 100%;
+      height: 580px;
+      border: 0;
+      display: block;
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      padding: 17px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark-green);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .faq-item.open .faq-panel {
+      display: block;
+    }
+
+    .faq-item.open .faq-btn {
+      background: var(--surface-subtle);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(13, 38, 30, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .modal-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .modal-box h4 {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--deep-green);
+      margin-bottom: 8px;
+    }
+
+    .modal-box ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--white);
+      color: var(--dark-green);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: #0F2B22;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 56px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      word-break: break-word;
+    }
+
+    .footer-links a:hover {
+      color: var(--mint-green);
+    }
+
+    .footer-disclaimer {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 20px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.72);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Back to Top */
+    #backToTop {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--deep-green);
+      color: var(--white);
+      font-size: 18px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 950;
+    }
+
+    #backToTop.show {
+      display: flex;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .process-box,
+      .guide-card {
+        grid-template-columns: 1fr;
+      }
+      .timeline {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bento-6,
+      .bento-4 {
+        grid-column: span 6;
+      }
+      .guide-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links,
+      .nav-actions .btn-primary {
+        display: none;
+      }
+      .hamburger {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .dash-kpis,
+      .dash-grid,
+      .grid-3,
+      .grid-4,
+      .timeline,
+      .modal-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-6,
+      .bento-4 {
+        grid-column: span 12;
+      }
+      .pdf-viewer-frame {
+        height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- A. Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#overview" class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#205B49" />
+          <path d="M11 12.5C11 10.567 12.567 9 14.5 9H21.5C23.433 9 25 10.567 25 12.5V16.2C25 17.6 24.4 18.8 23.5 19.7L22.2 26.2C21.9 27.6 20.1 27.9 19.5 26.6L18 23.2L16.5 26.6C15.9 27.9 14.1 27.6 13.8 26.2L12.5 19.7C11.6 18.8 11 17.6 11 16.2V12.5Z" fill="#DFF0E8" />
+        </svg>
+        <span>
+          DENTIFY
+          <span class="brand-sub">Growth &amp; Optimization Suite</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#overview" class="active">Overview</a></li>
+          <li><a href="#solutions">Solutions</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#strategy-guide" class="btn btn-primary">Explore Strategy</a>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#overview">Overview</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#faq">FAQ</a>
+      <a href="#strategy-guide" class="btn btn-primary">Explore Strategy</a>
+    </div>
+  </header>
+
+  <!-- B. Split-Screen Hero Section -->
+  <section class="hero" id="overview">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">DENTIFY PARTNER SOLUTIONS</div>
+        <h1>Expand Your Clinic's Potential.</h1>
+        <p class="hero-sub">
+          Go beyond everyday clinic management with additional solutions designed to support operational growth, deeper insights, team development, and evolving clinic needs.
+        </p>
+        <div class="hero-cta">
+          <a href="#solutions" class="btn btn-mint">Explore Solutions</a>
+          <a href="#strategy-guide" class="btn btn-outline-light">Read Strategy Guide</a>
+        </div>
+        <p class="hero-meta">
+          Published path: <code>https://fx-minzz.github.io/Dentify/Dentify/partner/Profit_Maximizer/</code>
+        </p>
+      </div>
+
+      <!-- Illustrative / Demo Dashboard Mockup -->
+      <div class="dash-card" aria-label="Illustrative Growth and Optimization Command Center">
+        <div class="dash-top">
+          <div class="dash-title-group">
+            <span>Growth &amp; Optimization Command Center</span>
+          </div>
+          <span class="demo-pill">DEMO / ILLUSTRATIVE DATA</span>
+        </div>
+        <div class="dash-body">
+          <div class="dash-kpis">
+            <div class="kpi-box">
+              <span>Clinic Overview</span>
+              <strong>3 Sites*</strong>
+              <small>Multi-Clinic Concept</small>
+            </div>
+            <div class="kpi-box">
+              <span>Operational</span>
+              <strong>84%*</strong>
+              <small>Illustrative Completeness</small>
+            </div>
+            <div class="kpi-box">
+              <span>Appointments</span>
+              <strong>162*</strong>
+              <small>Demo Monthly Slots</small>
+            </div>
+            <div class="kpi-box">
+              <span>Team Overview</span>
+              <strong>14 Seats*</strong>
+              <small>Role Draft</small>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-panel">
+              <div class="dash-panel-head">
+                <span>Growth Insights (Illustrative)</span>
+                <span class="demo-pill">DEMO</span>
+              </div>
+              <div class="bars">
+                <div class="bar-col"><div class="bar-fill" style="height:44%"></div><span>W1</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:60%"></div><span>W2</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:52%"></div><span>W3</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:78%"></div><span>W4</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:88%"></div><span>W5</span></div>
+              </div>
+            </div>
+            <div class="dash-panel">
+              <div class="dash-panel-head">
+                <span>Multi-Clinic Concept</span>
+                <span class="demo-pill">DRAFT</span>
+              </div>
+              <div class="dash-row"><span>Branch North</span><strong>Validation</strong></div>
+              <div class="dash-row"><span>Branch Central</span><strong>Core Pilot</strong></div>
+              <div class="dash-row"><span>Branch South</span><strong>Planned</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-footer">
+          *All numbers, charts, and percentages are illustrative/demo data only — not real DENTIFY statistics or live clinic records.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C. Introduction Section -->
+  <section class="alt-surface">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">Introduction</div>
+        <h2>Beyond the Core Platform.</h2>
+        <p>
+          Every clinic has different operational needs. DENTIFY Partner Profit Maximizer introduces additional solutions that can be considered as your clinic grows and requires broader capabilities.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3>Expand</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin-top:6px;">Explore additional operational capacity.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3>Understand</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin-top:6px;">Gain clearer operational visibility.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3>Enable</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin-top:6px;">Support teams and evolving workflows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D. Solution Catalog (Bento Grid) -->
+  <section id="solutions">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">Solution Catalog</div>
+        <h2>Explore Growth &amp; Optimization Solutions</h2>
+        <p>
+          Discover additional capabilities and services that can be evaluated according to your clinic's operational needs. None of these components are mandatory packages.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- 01 -->
+        <article class="card bento-6">
+          <div class="sol-top">
+            <span class="sol-code">SOLUTION 01</span>
+            <span class="status-tag">Requires technical and security validation.</span>
+          </div>
+          <h3>Multi-Clinic Expansion</h3>
+          <p class="sol-tagline">Manage Growth Across Clinic Locations.</p>
+          <p style="font-size:14px;color:var(--text-muted);">A solution concept for clinics planning to expand their operations across multiple facilities.</p>
+          <ul class="sol-list">
+            <li>Multi-clinic operational planning.</li>
+            <li>Facility configuration assessment.</li>
+            <li>Cross-facility management requirements.</li>
+            <li>Role and access planning.</li>
+            <li>Expansion readiness assessment.</li>
+          </ul>
+          <div class="sol-visual-mini">
+            <span>Clinic A</span><span>↔</span><span>Clinic B</span><span>↔</span><span>Shared Governance</span>
+          </div>
+          <button type="button" class="btn btn-secondary" data-solution-index="0">Explore Details</button>
+        </article>
+
+        <!-- 02 -->
+        <article class="card bento-6">
+          <div class="sol-top">
+            <span class="sol-code">SOLUTION 02</span>
+            <span class="status-tag">Subject to available data and product validation.</span>
+          </div>
+          <h3>Advanced Operations Insight</h3>
+          <p class="sol-tagline">Understand Your Clinic Operations Better.</p>
+          <p style="font-size:14px;color:var(--text-muted);">A potential extension focused on operational reporting and insights using data that is actually available and validated.</p>
+          <ul class="sol-list">
+            <li>Operational reporting.</li>
+            <li>Appointment-related insights.</li>
+            <li>Schedule overview.</li>
+            <li>Data completeness overview.</li>
+            <li>Operational performance indicators.</li>
+          </ul>
+          <div class="sol-visual-mini">
+            <span>Illustrative Chart</span><span>Schedule Summary</span><span>Audit Checks</span>
+          </div>
+          <button type="button" class="btn btn-secondary" data-solution-index="1">Explore Details</button>
+        </article>
+
+        <!-- 03 -->
+        <article class="card bento-4">
+          <div class="sol-top">
+            <span class="sol-code">SOLUTION 03</span>
+            <span class="status-tag">User limits and licensing terms are not finalized.</span>
+          </div>
+          <h3>Team &amp; Capacity Expansion</h3>
+          <p class="sol-tagline">Support a Growing Clinic Team.</p>
+          <p style="font-size:13.5px;color:var(--text-muted);">A solution concept for clinics requiring additional user capacity and broader team management arrangements.</p>
+          <ul class="sol-list">
+            <li>Additional user capacity.</li>
+            <li>Role planning.</li>
+            <li>Staff onboarding requirements.</li>
+            <li>User access configuration.</li>
+            <li>Team expansion assessment.</li>
+          </ul>
+          <div class="sol-visual-mini">
+            <span>Owner</span><span>Dentist</span><span>Staff Profiles</span>
+          </div>
+          <button type="button" class="btn btn-secondary" data-solution-index="2">Explore Details</button>
+        </article>
+
+        <!-- 04 -->
+        <article class="card bento-4">
+          <div class="sol-top">
+            <span class="sol-code">SOLUTION 04</span>
+            <span class="status-tag">Available scope and service schedule require agreement.</span>
+          </div>
+          <h3>Premium Enablement</h3>
+          <p class="sol-tagline">Help Your Team Move Forward.</p>
+          <p style="font-size:13.5px;color:var(--text-muted);">Additional professional guidance to support clinics as their teams, processes, and operational needs evolve.</p>
+          <ul class="sol-list">
+            <li>Advanced training.</li>
+            <li>New staff orientation.</li>
+            <li>Workflow review.</li>
+            <li>Refresher sessions.</li>
+            <li>Additional implementation guidance.</li>
+          </ul>
+          <div class="sol-visual-mini">
+            <span>Workshops</span><span>SOP Review</span><span>Coaching</span>
+          </div>
+          <button type="button" class="btn btn-secondary" data-solution-index="3">Explore Details</button>
+        </article>
+
+        <!-- 05 -->
+        <article class="card bento-4">
+          <div class="sol-top">
+            <span class="sol-code">SOLUTION 05</span>
+            <span class="status-tag">Custom assessment required.</span>
+          </div>
+          <h3>Data &amp; Workflow Services</h3>
+          <p class="sol-tagline">Adapt Digital Workflows to Your Needs.</p>
+          <p style="font-size:13.5px;color:var(--text-muted);">A potential project-based service for specific data migration, workflow configuration, and external integration requirements.</p>
+          <ul class="sol-list">
+            <li>Technical assessment.</li>
+            <li>Selected data migration planning.</li>
+            <li>Workflow configuration assessment.</li>
+            <li>External integration feasibility.</li>
+            <li>Implementation and testing plan.</li>
+          </ul>
+          <div class="sol-visual-mini">
+            <span>Audit</span><span>→</span><span>Mapping</span><span>→</span><span>QA</span>
+          </div>
+          <button type="button" class="btn btn-secondary" data-solution-index="4">Explore Details</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- E. How It Works -->
+  <section class="alt-surface" id="how-it-works">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">Consultation &amp; Activation</div>
+        <h2>From Operational Needs to Practical Solutions.</h2>
+        <p>Every add-on evaluation follows a structured sequence before any configuration or commercial commitment takes place.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-step">
+          <span class="step-num">01 · IDENTIFY</span>
+          <h3>IDENTIFY</h3>
+          <p>Understand the clinic's actual needs.</p>
+        </div>
+        <div class="timeline-step">
+          <span class="step-num">02 · VALIDATE</span>
+          <h3>VALIDATE</h3>
+          <p>Review technical, operational, and security readiness.</p>
+        </div>
+        <div class="timeline-step">
+          <span class="step-num">03 · DEMONSTRATE</span>
+          <h3>DEMONSTRATE</h3>
+          <p>Present relevant capabilities and limitations.</p>
+        </div>
+        <div class="timeline-step">
+          <span class="step-num">04 · PROPOSE</span>
+          <h3>PROPOSE</h3>
+          <p>Prepare a clear scope and commercial proposal.</p>
+        </div>
+        <div class="timeline-step">
+          <span class="step-num">05 · APPROVE</span>
+          <h3>APPROVE</h3>
+          <p>Obtain written agreement.</p>
+        </div>
+        <div class="timeline-step">
+          <span class="step-num">06 · EVALUATE</span>
+          <h3>EVALUATE</h3>
+          <p>Review implementation and agreed outcomes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F. Why DENTIFY Partner Solutions? -->
+  <section id="benefits">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">Value Principles</div>
+        <h2>Designed Around Your Clinic's Needs.</h2>
+        <p>Clear governance principles keep expansion aligned with clinic readiness and mutual accountability.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">1</div>
+          <h3>Needs-Based Expansion</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin-top:6px;">Additional solutions are considered based on actual clinic requirements.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">2</div>
+          <h3>Clear Scope</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin-top:6px;">Understand what is included, what is excluded, and what needs validation.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">3</div>
+          <h3>Flexible Development</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin-top:6px;">Additional services can be evaluated independently or combined when appropriate.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">4</div>
+          <h3>Transparent Partnership</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin-top:6px;">Commercial terms, responsibilities, and implementation scope are agreed before work begins.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- G. Solution Bundles -->
+  <section class="alt-surface">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">Conceptual Combinations</div>
+        <h2>Potential Solution Combinations</h2>
+        <p>Some solutions may be considered together when they address related operational needs.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="bundle-label">Conceptual combination — not a finalized commercial package.</span>
+          <h3>Growth Insight</h3>
+          <ul class="sol-list">
+            <li>Advanced Operations Insight.</li>
+            <li>Operational review session.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="bundle-label">Conceptual combination — not a finalized commercial package.</span>
+          <h3>Multi-Clinic Expansion</h3>
+          <ul class="sol-list">
+            <li>Multi-Clinic Expansion.</li>
+            <li>Team &amp; Capacity Expansion.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="bundle-label">Conceptual combination — not a finalized commercial package.</span>
+          <h3>Premium Enablement</h3>
+          <ul class="sol-list">
+            <li>Advanced training.</li>
+            <li>New user orientation.</li>
+            <li>Additional workflow guidance.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="bundle-label">Conceptual combination — not a finalized commercial package.</span>
+          <h3>Custom Workflow Project</h3>
+          <ul class="sol-list">
+            <li>Data &amp; Workflow Services.</li>
+            <li>Technical assessment.</li>
+            <li>Project-specific implementation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- H. Partnership Process -->
+  <section id="partnership-process">
+    <div class="container reveal">
+      <div class="process-box">
+        <div>
+          <div class="section-eyebrow">Partnership Process</div>
+          <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:10px;">Every Expansion Starts with a Conversation.</h2>
+          <p style="color:var(--text-muted);font-size:14.5px;">
+            Partner clinics do not have to adopt every solution. Discussions begin with verified operational priorities and readiness checks.
+          </p>
+          <ul class="process-steps">
+            <li>Identify your needs.</li>
+            <li>Discuss available options.</li>
+            <li>Review technical readiness.</li>
+            <li>Receive a proposal.</li>
+            <li>Approve the agreed scope.</li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--soft-mint);text-align:center;">
+          <h3 style="margin-bottom:8px;">Partner Consultation Placeholder</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px;">
+            Configurable contact handoff — no CRM submission, payment, or automatic activation is triggered here.
+          </p>
+          <a href="#strategy-guide" class="btn btn-primary" style="width:100%;">Discuss Your Clinic's Needs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- I. PDF Strategy Guide Access -->
+  <section class="alt-surface" id="strategy-guide">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">Strategy Documentation</div>
+        <h2>Explore the Partner Strategy Guide.</h2>
+        <p>
+          Learn more about the DENTIFY Partner Profit Maximizer strategy, its solution architecture, potential service combinations, commercial considerations, and implementation readiness.
+        </p>
+      </div>
+
+      <div class="guide-card">
+        <div class="pdf-badge" aria-hidden="true">
+          <span>PDF</span>
+          <small>GUIDE</small>
+        </div>
+        <div>
+          <h3 style="font-size:18px;margin-bottom:6px;">DENTIFY Partner Profit Maximizer Strategy</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:6px;">
+            Format: PDF · Official strategy reference placed in the same directory as <code>index.html</code>.
+          </p>
+          <code style="font-size:12px;color:var(--deep-green);word-break:break-all;">https://fx-minzz.github.io/Dentify/Dentify/partner/Profit_Maximizer/DENTIFY_Partner_Profit_Maximizer_Strategy.pdf</code>
+        </div>
+        <div class="guide-actions">
+          <button type="button" class="btn btn-primary" id="readPdfGuideBtn">Read PDF Guide</button>
+          <a href="https://fx-minzz.github.io/Dentify/Dentify/partner/Profit_Maximizer/DENTIFY_Partner_Profit_Maximizer_Strategy.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-pdf-new-tab>Open in New Tab</a>
+        </div>
+      </div>
+
+      <div class="pdf-fallback" id="pdfFallbackBox" role="alert">
+        <span>The strategy guide could not be opened. Please try opening it in a new tab.</span>
+        <a href="https://fx-minzz.github.io/Dentify/Dentify/partner/Profit_Maximizer/DENTIFY_Partner_Profit_Maximizer_Strategy.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="pdfFallbackLink">Open PDF Directly</a>
+      </div>
+
+      <div class="pdf-viewer-shell" id="pdfViewerShell">
+        <div class="pdf-viewer-bar">
+          <span>DENTIFY Partner Profit Maximizer Strategy (PDF Viewer)</span>
+          <div style="display:flex;gap:8px;">
+            <a href="https://fx-minzz.github.io/Dentify/Dentify/partner/Profit_Maximizer/DENTIFY_Partner_Profit_Maximizer_Strategy.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:6px 12px;font-size:12px;" data-pdf-new-tab>Open in New Tab</a>
+            <button type="button" class="btn btn-secondary" style="padding:6px 12px;font-size:12px;" id="closePdfViewerBtn">Close Viewer</button>
+          </div>
+        </div>
+        <iframe id="pdfViewerFrame" class="pdf-viewer-frame" title="DENTIFY Partner Profit Maximizer Strategy PDF"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- J. FAQ Section -->
+  <section id="faq">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="section-eyebrow">Frequently Asked Questions</div>
+        <h2>FAQ</h2>
+        <p>Answers align with the Partner Profit Maximizer strategy blueprint and readiness boundaries.</p>
+      </div>
+      <div id="faqAccordion"></div>
+    </div>
+  </section>
+
+  <!-- K. Final CTA -->
+  <section class="dark-surface">
+    <div class="container" style="text-align:center;">
+      <div class="eyebrow">Next Steps</div>
+      <h2 style="font-size:clamp(1.85rem,3.4vw,2.6rem);margin-bottom:12px;">Ready to Explore What's Next?</h2>
+      <p style="max-width:680px;margin:0 auto 24px;color:rgba(255,255,255,0.86);">
+        Let's understand your clinic's needs and identify which additional solutions may support your next stage of development.
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="#solutions" class="btn btn-mint">Explore Solutions</a>
+        <a href="#strategy-guide" class="btn btn-outline-light">Read Strategy Guide</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution Detail Modal -->
+  <div class="modal-backdrop" id="solutionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle" style="font-size:18px;color:var(--dark-green);">Solution Details</h3>
+          <p id="modalSubtitle" style="font-size:12.5px;color:var(--text-muted);margin-top:2px;"></p>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- L. Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-size:19px;color:var(--white);display:block;margin-bottom:8px;">DENTIFY</strong>
+          <p style="font-size:13.5px;color:rgba(255,255,255,0.8);">
+            Simplifying Dental Clinic Management — Partner Profit Maximizer (Growth &amp; Optimization Suite).
+          </p>
+        </div>
+        <div>
+          <strong style="font-size:13px;color:var(--mint-green);display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em;">Navigation</strong>
+          <div class="footer-links">
+            <a href="#overview">Overview</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#strategy-guide">Strategy Guide</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </div>
+        <div>
+          <strong style="font-size:13px;color:var(--mint-green);display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em;">Strategy Document</strong>
+          <div class="footer-links">
+            <a href="https://fx-minzz.github.io/Dentify/Dentify/partner/Profit_Maximizer/DENTIFY_Partner_Profit_Maximizer_Strategy.pdf" target="_blank" rel="noopener noreferrer" data-pdf-new-tab>DENTIFY_Partner_Profit_Maximizer_Strategy.pdf</a>
+            <a href="https://fx-minzz.github.io/Dentify/Dentify/partner/Profit_Maximizer/">https://fx-minzz.github.io/Dentify/Dentify/partner/Profit_Maximizer/</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <span>DENTIFY Partner Profit Maximizer presents potential additional platform capabilities and professional services. Availability, technical readiness, pricing, implementation scope, and service terms are subject to assessment and written agreement.</span>
+        <span>© 2026 DENTIFY</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    (function () {
+      const CONFIG = {
+        indexUrl: "https://fx-minzz.github.io/Dentify/Dentify/partner/Profit_Maximizer/",
+        strategyPdfUrl: "https://fx-minzz.github.io/Dentify/Dentify/partner/Profit_Maximizer/DENTIFY_Partner_Profit_Maximizer_Strategy.pdf",
+        consultationHref: "#partnership-process"
+      };
+
+      const SOLUTIONS = [
+        {
+          code: "SOLUTION 01",
+          title: "Multi-Clinic Expansion",
+          tagline: "Manage Growth Across Clinic Locations.",
+          status: "Requires technical and security validation.",
+          overview: "A solution concept for clinics planning to expand their operations across multiple facilities while keeping role boundaries and data separation under review.",
+          scope: [
+            "Multi-clinic operational planning.",
+            "Facility configuration assessment.",
+            "Cross-facility management requirements.",
+            "Role and access planning.",
+            "Expansion readiness assessment."
+          ],
+          deliverables: [
+            "Multi-facility readiness summary.",
+            "Proposed role & access boundary notes.",
+            "Configuration checklist for validation."
+          ],
+          requirements: [
+            "Confirmed tenant isolation and authorization design.",
+            "Approved cross-clinic relationship rules.",
+            "Facility-level operational ownership."
+          ],
+          limitations: [
+            "Cross-clinic access and multi-branch management are not yet verified for production.",
+            "No automatic multi-clinic readiness guarantee."
+          ]
+        },
+        {
+          code: "SOLUTION 02",
+          title: "Advanced Operations Insight",
+          tagline: "Understand Your Clinic Operations Better.",
+          status: "Subject to available data and product validation.",
+          overview: "A potential extension focused on operational reporting and insights using data that is actually available and validated.",
+          scope: [
+            "Operational reporting.",
+            "Appointment-related insights.",
+            "Schedule overview.",
+            "Data completeness overview.",
+            "Operational performance indicators."
+          ],
+          deliverables: [
+            "Agreed metric specification and reporting layout.",
+            "Operational review summary based on recorded fields."
+          ],
+          requirements: [
+            "Validated data sources and calculation accuracy.",
+            "Clear metric definitions approved by product & clinic."
+          ],
+          limitations: [
+            "Does not provide unimplemented predictive analytics or fabricated KPIs.",
+            "Depends strictly on data recorded by the platform."
+          ]
+        },
+        {
+          code: "SOLUTION 03",
+          title: "Team & Capacity Expansion",
+          tagline: "Support a Growing Clinic Team.",
+          status: "User limits and licensing terms are not finalized.",
+          overview: "A solution concept for clinics requiring additional user capacity and broader team management arrangements.",
+          scope: [
+            "Additional user capacity.",
+            "Role planning.",
+            "Staff onboarding requirements.",
+            "User access configuration.",
+            "Team expansion assessment."
+          ],
+          deliverables: [
+            "Proposed seat and role allocation notes.",
+            "Onboarding coordination checklist."
+          ],
+          requirements: [
+            "Finalized seat boundaries, access controls, and licensing rules.",
+            "Authorized clinic approval for role changes."
+          ],
+          limitations: [
+            "Unlimited accounts or granular untested permissions are not offered.",
+            "Licensing terms remain subject to commercial approval."
+          ]
+        },
+        {
+          code: "SOLUTION 04",
+          title: "Premium Enablement",
+          tagline: "Help Your Team Move Forward.",
+          status: "Available scope and service schedule require agreement.",
+          overview: "Additional professional guidance to support clinics as their teams, processes, and operational needs evolve.",
+          scope: [
+            "Advanced training.",
+            "New staff orientation.",
+            "Workflow review.",
+            "Refresher sessions.",
+            "Additional implementation guidance."
+          ],
+          deliverables: [
+            "Agreed session agenda and reference materials.",
+            "Workflow review notes and follow-up items."
+          ],
+          requirements: [
+            "Confirmed curriculum, duration, frequency, and team capacity.",
+            "Separation from initial activation training already covered by Tripwire."
+          ],
+          limitations: [
+            "Does not imply 24/7 support or unapproved SLAs.",
+            "No duplicate billing for initial activation onboarding."
+          ]
+        },
+        {
+          code: "SOLUTION 05",
+          title: "Data & Workflow Services",
+          tagline: "Adapt Digital Workflows to Your Needs.",
+          status: "Custom assessment required.",
+          overview: "A potential project-based service for specific data migration, workflow configuration, and external integration requirements.",
+          scope: [
+            "Technical assessment.",
+            "Selected data migration planning.",
+            "Workflow configuration assessment.",
+            "External integration feasibility.",
+            "Implementation and testing plan."
+          ],
+          deliverables: [
+            "Technical feasibility & risk assessment.",
+            "Approved migration/configuration scope and test criteria."
+          ],
+          requirements: [
+            "Security, data ownership, and compatibility review.",
+            "Written statement of work prior to execution."
+          ],
+          limitations: [
+            "No universal app compatibility or full automated migration claims.",
+            "Excludes unapproved patient payment gateway services."
+          ]
+        }
+      ];
+
+      const FAQS = [
+        [
+          "1. What is DENTIFY Partner Profit Maximizer?",
+          "DENTIFY Partner Profit Maximizer (Growth & Optimization Suite) is a conceptual set of potential add-ons and advisory services designed for partner clinics after activation and Core Offer adoption."
+        ],
+        [
+          "2. Is it included in the Core Offer subscription?",
+          "No. Profit Maximizer is separate from the base Core Offer subscription and is only evaluated when additional operational needs arise."
+        ],
+        [
+          "3. Do I need to purchase all five solutions?",
+          "No. Clinics are not required to adopt all five components; each solution or combination is assessed independently against actual needs."
+        ],
+        [
+          "4. Are all solutions currently available?",
+          "Not automatically. Each candidate component requires product, technical, security, capacity, and commercial validation before being offered."
+        ],
+        [
+          "5. How are additional service costs determined?",
+          "Pricing, billing cycles, capacity limits, and commercial terms are determined only after scope, delivery cost, and written agreement are finalized."
+        ],
+        [
+          "6. Can I request a custom workflow?",
+          "Yes, through Data & Workflow Services as a project-based request, subject to technical assessment, security review, and written approval."
+        ],
+        [
+          "7. How does Multi-Clinic Expansion work?",
+          "It is framed around multi-facility planning and role boundaries, but requires architecture validation, tenant isolation testing, and access verification."
+        ],
+        [
+          "8. Does DENTIFY provide 24/7 support?",
+          "No 24/7 support or SLA is promised unless formally defined, approved, and documented in a written agreement."
+        ]
+      ];
+
+      // Mobile menu
+      const hamBtn = document.getElementById("hamburgerBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (hamBtn && mobileMenu) {
+        hamBtn.addEventListener("click", () => {
+          const open = mobileMenu.classList.toggle("open");
+          hamBtn.setAttribute("aria-expanded", String(open));
+        });
+        mobileMenu.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.remove("open");
+            hamBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Active nav link & back-to-top
+      const navLinks = document.querySelectorAll(".nav-links a[href^='#']");
+      const sections = document.querySelectorAll("section[id]");
+      const backToTop = document.getElementById("backToTop");
+
+      function onScroll() {
+        const y = window.scrollY;
+        let activeId = "overview";
+        sections.forEach((sec) => {
+          if (y >= sec.offsetTop - 140) activeId = sec.id;
+        });
+        navLinks.forEach((a) => {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + activeId);
+        });
+        if (backToTop) backToTop.classList.toggle("show", y > 420);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      if (backToTop) {
+        backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      }
+
+      // Scroll reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+      // Solution Detail Modal
+      const modal = document.getElementById("solutionModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalSubtitle = document.getElementById("modalSubtitle");
+      const modalBody = document.getElementById("modalBody");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+
+      function openSolutionModal(index) {
+        const sol = SOLUTIONS[index];
+        if (!sol || !modal) return;
+        modalTitle.textContent = `${sol.code} — ${sol.title}`;
+        modalSubtitle.textContent = sol.status;
+        modalBody.innerHTML = `
+          <div class="modal-box">
+            <h4>Overview</h4>
+            <p style="font-size:14px;color:var(--text-dark);">${sol.overview}</p>
+          </div>
+          <div class="modal-grid">
+            <div class="modal-box">
+              <h4>Potential Scope</h4>
+              <ul>${sol.scope.map((i) => `<li>${i}</li>`).join("")}</ul>
+            </div>
+            <div class="modal-box">
+              <h4>Expected Deliverables</h4>
+              <ul>${sol.deliverables.map((i) => `<li>${i}</li>`).join("")}</ul>
+            </div>
+            <div class="modal-box">
+              <h4>Requirements</h4>
+              <ul>${sol.requirements.map((i) => `<li>${i}</li>`).join("")}</ul>
+            </div>
+            <div class="modal-box">
+              <h4>Limitations &amp; Readiness</h4>
+              <ul>${sol.limitations.map((i) => `<li>${i}</li>`).join("")}</ul>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:4px;">
+            <button type="button" class="btn btn-secondary" id="modalCloseSecondary">Close</button>
+            <a href="${CONFIG.consultationHref}" class="btn btn-primary" id="modalConsultationLink">Discuss This Solution</a>
+          </div>
+        `;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        const secClose = document.getElementById("modalCloseSecondary");
+        const consultLink = document.getElementById("modalConsultationLink");
+        if (secClose) secClose.addEventListener("click", closeSolutionModal);
+        if (consultLink) consultLink.addEventListener("click", closeSolutionModal);
+      }
+
+      function closeSolutionModal() {
+        if (!modal) return;
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-solution-index]").forEach((btn) => {
+        btn.addEventListener("click", () => openSolutionModal(Number(btn.dataset.solutionIndex)));
+      });
+      if (closeModalBtn) closeModalBtn.addEventListener("click", closeSolutionModal);
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeSolutionModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && modal.classList.contains("open")) closeSolutionModal();
+        });
+      }
+
+      // FAQ Accordion
+      const faqContainer = document.getElementById("faqAccordion");
+      if (faqContainer) {
+        faqContainer.innerHTML = FAQS.map(([q, a], i) => `
+          <div class="faq-item ${i === 0 ? "open" : ""}">
+            <button type="button" class="faq-btn" aria-expanded="${i === 0}">
+              <span>${q}</span>
+              <span>${i === 0 ? "−" : "+"}</span>
+            </button>
+            <div class="faq-panel">${a}</div>
+          </div>
+        `).join("");
+
+        faqContainer.querySelectorAll(".faq-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = btn.parentElement;
+            const isOpen = item.classList.toggle("open");
+            btn.setAttribute("aria-expanded", String(isOpen));
+            btn.lastElementChild.textContent = isOpen ? "−" : "+";
+          });
+        });
+      }
+
+      // PDF Guide Viewer & Fallback (no auto-download, no generator)
+      const readPdfBtn = document.getElementById("readPdfGuideBtn");
+      const openNewTabLinks = document.querySelectorAll("[data-pdf-new-tab]");
+      const viewerShell = document.getElementById("pdfViewerShell");
+      const viewerFrame = document.getElementById("pdfViewerFrame");
+      const closeViewerBtn = document.getElementById("closePdfViewerBtn");
+      const fallbackBox = document.getElementById("pdfFallbackBox");
+      const fallbackLink = document.getElementById("pdfFallbackLink");
+
+      openNewTabLinks.forEach((a) => {
+        a.setAttribute("href", CONFIG.strategyPdfUrl);
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener noreferrer");
+      });
+      if (fallbackLink) {
+        fallbackLink.setAttribute("href", CONFIG.strategyPdfUrl);
+        fallbackLink.setAttribute("target", "_blank");
+        fallbackLink.setAttribute("rel", "noopener noreferrer");
+      }
+
+      function showPdfFallback() {
+        if (fallbackBox) fallbackBox.classList.add("show");
+      }
+
+      if (readPdfBtn && viewerShell && viewerFrame) {
+        readPdfBtn.addEventListener("click", () => {
+          if (fallbackBox) fallbackBox.classList.remove("show");
+          viewerShell.classList.add("open");
+          viewerFrame.src = CONFIG.strategyPdfUrl;
+          viewerShell.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+
+        viewerFrame.addEventListener("error", showPdfFallback);
+      }
+
+      if (closeViewerBtn && viewerShell && viewerFrame) {
+        closeViewerBtn.addEventListener("click", () => {
+          viewerShell.classList.remove("open");
+          viewerFrame.src = "";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
